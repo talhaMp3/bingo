@@ -175,7 +175,7 @@
                         $inCart = $item->is_in_cart ?? false;
                         @endphp
 
-                        <div class="col-lg-4 col-xs-6">
+                        <div class="col-lg-4 col-xs-6 @if ($item->stock_quantity <= 0) opacity-25  @endif ">
                             <div class="product-card2 position-relative p-xl-10 p-lg-8 p-6 bg-n0 border border-n100-5 box-style box-n20 card-tilt">
 
                                 {{-- BADGE SECTION --}}
@@ -328,77 +328,94 @@
         </section>
 <!-- features CycleCity section end -->
     <!-- landing section start -->
-    <section class="landing-section px-xl-20 px-lg-10 px-sm-7 pt-120 pb-lg-20 pb-10 custom-cursor-none">
-        <div class="container-fluid">
-            <div class="row g-6 align-items-center justify-content-between">
-                <div class="col-lg-6 col-md-8 col-xs-10 mx-lg-0 mx-auto">
-                    <div class="landing-banner reveal-left">
+    @if($landingPage)
+<section class="landing-section px-xl-20 px-lg-10 px-sm-7 pt-120 pb-lg-20 pb-10 custom-cursor-none">
+    <div class="container-fluid">
+        <div class="row g-6 align-items-center justify-content-between">
+
+            {{-- Banner --}}
+            <div class="col-lg-6 col-md-8 col-xs-10 mx-lg-0 mx-auto">
+                <div class="landing-banner reveal-left position-relative">
+                    @if($landingPage->circle_image)
                         <div class="circle-spin position-absolute top-0 start-100 translate-middle z-3">
-                            <img class="w-100" src="assets/images/circle-stripes.png" alt="img">
+                            <img class="w-100"
+                                 src="{{ asset('storage/landing/'.$landingPage->circle_image) }}"
+                                 alt="circle">
                         </div>
-                        <img class="w-100" src="assets/images/landing-banner.png" alt="banner">
-                    </div>
+                    @endif
+
+                    <img class="w-100"
+                         src="{{ asset('storage/landing/'.$landingPage->banner_image) }}"
+                         alt="banner">
                 </div>
-                <div class="col-4xl-5 col-lg-6">
-                    <div class="mb-xxl-15 mb-xl-10 mb-8">
-                        <div class="mb-xl-10 mb-lg-8 mb-6">
-                            <span class="text-animation-line text-h1 text-n100 mb-lg-4 mb-3">
-                                Advancing Electric Biking with Innovation, Performance, and Sustainability.
-                            </span>
+            </div>
+
+            {{-- Content --}}
+            <div class="col-4xl-5 col-lg-6">
+                <div class="mb-xxl-15 mb-xl-10 mb-8">
+
+                    <div class="mb-xl-10 mb-lg-8 mb-6">
+                        <span class="text-animation-line text-h1 text-n100 mb-lg-4 mb-3">
+                            {{ $landingPage->heading }}
+                        </span>
+
+                        @if($landingPage->description)
                             <p class="text-sm fw-normal text-n50">
-                                At Eura, we revolutionized electric scooters, and now we're doing the same for
-                                electric
-                                bikes. Our innovative designs combine cutting-edge technology with unmatched
-                                performance, offering a seamless and exhilarating ride for every cyclist. Join us on
-                                this electrifying journey
+                                {{ $landingPage->description }}
                             </p>
-                        </div>
-                        <div class="d-flex align-items-center gap-lg-5 gap-3">
-                            <a href="shop.html" class="btn-secondary">Shop Bikes
+                        @endif
+                    </div>
+
+                    <div class="d-flex align-items-center gap-lg-5 gap-3">
+                        @if($landingPage->primary_btn_text && $landingPage->primary_btn_link)
+                            <a href="{{ $landingPage->primary_btn_link }}" class="btn-secondary">
+                                {{ $landingPage->primary_btn_text }}
                                 <span class="icon">
                                     <i class="ph ph-arrow-up-right"></i>
                                     <i class="ph ph-arrow-up-right"></i>
                                 </span>
                             </a>
-                            <a href="about-us.html"
-                                class="text-decoration-underline fw-medium hover-text-secondary2">Learn
-                                More</a>
-                        </div>
+                        @endif
 
-                    </div>
-                    <div
-                        class="landing-feature-wrapper border-8 border-n0 py-xxl-16 py-xl-10 py-8 pe-4xl-12 pe-lg-10 pe-md-8 pe-xs-6 bg-primary position-relative z-1 animate-box">
-                        <ul class="d-flex flex-xs-row flex-column align-items-center justify-content-between gap-4">
-
-                            <li>
-                                <div class="feature-item d-grid gap-2">
-                                    <img src="assets/images/landing-feature-icon-1.png" alt="icon">
-                                    <span class="text-sm ch-20 d-block">Limited lifetime warranty on all
-                                        Bikes.</span>
-                                </div>
-                            </li>
-
-                            <li>
-                                <div class="feature-item d-grid gap-2">
-                                    <img src="assets/images/landing-feature-icon-2.png" alt="icon">
-                                    <span class="text-sm ch-20 d-block">Free ground shipping and easy
-                                        returns.</span>
-                                </div>
-                            </li>
-
-                            <li>
-                                <div class="feature-item d-grid gap-2">
-                                    <img src="assets/images/landing-feature-icon-3.png" alt="icon">
-                                    <span class="text-sm ch-20 d-block">Designed, engineered & assembled in the
-                                        USA.</span>
-                                </div>
-                            </li>
-                        </ul>
+                        @if($landingPage->secondary_btn_text && $landingPage->secondary_btn_link)
+                            <a href="{{ $landingPage->secondary_btn_link }}"
+                               class="text-decoration-underline fw-medium hover-text-secondary2">
+                                {{ $landingPage->secondary_btn_text }}
+                            </a>
+                        @endif
                     </div>
                 </div>
+
+                {{-- Features --}}
+                @php
+                    $features = json_decode($landingPage->features, true);
+                @endphp
+
+                @if(!empty($features))
+                    <div class="landing-feature-wrapper border-8 border-n0 py-xxl-16 py-xl-10 py-8 pe-4xl-12 pe-lg-10 pe-md-8 pe-xs-6 bg-primary position-relative z-1 animate-box">
+                        <ul class="d-flex flex-xs-row flex-column align-items-center justify-content-between gap-4">
+                            @foreach($features as $feature)
+                                <li>
+                                    <div class="feature-item d-grid gap-2 text-center">
+                                        @if(!empty($feature['icon']))
+                                            <img src="{{ asset('storage/landing/'.$feature['icon']) }}" alt="icon">
+                                        @endif
+                                        <span class="text-sm ch-20 d-block">
+                                            {{ $feature['text'] }}
+                                        </span>
+                                    </div>
+                                </li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
+
             </div>
         </div>
-    </section>
+    </div>
+</section>
+@endif
+
     <!-- landing section end -->
 
     <!-- brand slider start -->
@@ -537,7 +554,7 @@
                                             $variantImg = $variantImages[0] ?? 'placeholder.jpg';
                                         @endphp
                                         <button class="color-option icon-32px tooltip-btn tooltip-top position-relative"
-                                            data-tooltip="Red Variant"
+                                            data-tooltip="{{$variant->variant_name}}"
                                             data-image="{{  asset('storage/products/' . ($variantImg ?? 'placeholder.jpg')) }}"
                                             style="
                                                 background-image: url('{{  asset('storage/products/' . ($variantImg ?? 'placeholder.jpg')) }}');
@@ -556,7 +573,7 @@
                                         {{$item->name}}
                                     </h4>
                                 </a>
-                                <span class="text-h4 text-n100">₹{{ $item->price }} INR</span>
+                                <span class="text-h4 text-n100">₹{{ $item->discount_price }} INR</span>
                             </div>
                         </div>
                     </div>

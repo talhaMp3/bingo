@@ -10,7 +10,7 @@ use App\Models\Brand;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 
 class ProductController extends Controller
@@ -199,7 +199,11 @@ class ProductController extends Controller
                     $key = array_search($filename, $existingImages, true);
                     if ($key !== false) {
                         unset($existingImages[$key]);
-                        Storage::disk('public')->delete('products/' . $filename);
+                        // CHANGED: Delete from public/storage/products/
+                        $filePath = public_path('storage/products/' . $filename);
+                        if (File::exists($filePath)) {
+                            File::delete($filePath);
+                        }
                     }
                 }
                 $existingImages = array_values($existingImages);
@@ -207,17 +211,17 @@ class ProductController extends Controller
 
             // add new
             $newImages = $this->handleMainImages($request);
-            $dbData['image'] = array_merge($existingImages, $newImages); // CHANGED: no json_encode
+            $dbData['image'] = array_merge($existingImages, $newImages);
 
             // ---------- SPECIFICATIONS ----------
             $dbData['specifications'] = $this->buildSpecifications(
                 $request->input('spec_names', []),
                 $request->input('spec_values', [])
-            ); // CHANGED: no json_encode
+            );
 
             // ---------- VIDEOS ----------
             $newVideos = $this->normalizeVideos($request->input('video', []));
-            
+
             // Only use new videos if they're different from existing ones
             if (!empty($newVideos)) {
                 $dbData['video'] = $newVideos;
@@ -248,10 +252,13 @@ class ProductController extends Controller
 
     public function destroy(Product $product)
     {
-        // Delete physical images
+        // CHANGED: Delete physical images from public/storage/products/
         $images = $product->image;
         foreach ($images as $filename) {
-            Storage::disk('public')->delete('products/' . $filename);
+            $filePath = public_path('storage/products/' . $filename);
+            if (File::exists($filePath)) {
+                File::delete($filePath);
+            }
         }
 
         $product->variants()->delete();
@@ -281,7 +288,7 @@ class ProductController extends Controller
             'short_description'  => ['nullable', 'string'],
             'long_description'   => ['required', 'string'],
             'discount_price'     => ['nullable', 'integer', 'min:0'],
-            'stock_quantity'     => ['nullable', 'integer', 'min:0'], // Changed from required
+            'stock_quantity'     => ['nullable', 'integer', 'min:0'],
             'status'             => ['required', 'in:active,inactive,draft,deleted'],
             'tags'               => ['nullable', 'string', 'max:255'],
             'meta_title'         => ['nullable', 'string', 'max:255'],
@@ -291,8 +298,8 @@ class ProductController extends Controller
             // Main images
             'image.*'            => ['nullable', 'image', 'max:5120'],
 
-            // Videos - FIXED: changed from video_urls to video
-            'video.*'            => ['nullable', 'string'], // Changed from 'url' to 'string'
+            // Videos
+            'video.*'            => ['nullable', 'string'],
 
             // Specifications
             'spec_names.*'       => ['nullable', 'string', 'max:255'],
@@ -312,10 +319,17 @@ class ProductController extends Controller
         ]);
     }
 
+    // CHANGED: Save directly to public/storage/products/
     protected function handleMainImages(Request $request): array
     {
         $files = $request->file('image', []);
         $stored = [];
+
+        // Create directory if it doesn't exist
+        $uploadPath = public_path('storage/products');
+        if (!File::exists($uploadPath)) {
+            File::makeDirectory($uploadPath, 0755, true);
+        }
 
         foreach ($files as $file) {
             if (!$file) {
@@ -323,7 +337,7 @@ class ProductController extends Controller
             }
 
             $filename = time() . '_' . Str::random(8) . '.' . $file->getClientOriginalExtension();
-            $file->storeAs('products', $filename, 'public');
+            $file->move($uploadPath, $filename);
             $stored[] = $filename;
         }
 
@@ -386,6 +400,7 @@ class ProductController extends Controller
         return $result;
     }
 
+    // CHANGED: Save variant images directly to public/storage/products/
     protected function syncVariants(Request $request, Product $product): void
     {
         $names = $request->input('variant_name', []);
@@ -395,8 +410,15 @@ class ProductController extends Controller
         $discounts = $request->input('variant_discount_price', []);
         $statuses = $request->input('variant_status', []);
         $files = $request->file('variant_image', []);
+        $existingImages = $request->input('variant_existing_image', []);
 
         $count = count($names);
+
+        // Create directory if it doesn't exist
+        $uploadPath = public_path('storage/products');
+        if (!File::exists($uploadPath)) {
+            File::makeDirectory($uploadPath, 0755, true);
+        }
 
         for ($i = 0; $i < $count; $i++) {
             $name = trim($names[$i] ?? '');
@@ -412,22 +434,26 @@ class ProductController extends Controller
 
             $imgJson = null;
 
-            // Handle variant image - FIXED: take only first file if multiple
+            // Handle variant image
             $file = $files[$i] ?? null;
             if ($file && is_array($file)) {
-                $file = $file[0] ?? null; // Take first file if multiple
+                $file = $file[0] ?? null;
             }
 
             if ($file) {
+                // New image uploaded
                 $filename = time() . '_' . Str::random(8) . '.' . $file->getClientOriginalExtension();
-                $file->storeAs('products', $filename, 'public');
+                $file->move($uploadPath, $filename);
                 $imgJson = json_encode([$filename]);
+            } elseif (!empty($existingImages[$i])) {
+                // No new image, keep existing image
+                $imgJson = $existingImages[$i];
             }
 
             ProductVariant::create([
                 'product_id'     => $product->id,
                 'variant_name'   => $name,
-                'sku'            => $sku ?: 'VAR-' . Str::random(8), // Ensure not empty
+                'sku'            => $sku ?: 'VAR-' . Str::random(8),
                 'price'          => $price,
                 'discount_price' => $discount ?: null,
                 'stock_quantity' => $stock,

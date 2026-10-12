@@ -5,7 +5,7 @@ namespace App\Http\Controllers;
 use App\Http\Controllers\Controller;
 use App\Models\HeroSlide;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 
 class HeroSectionController extends Controller
@@ -18,8 +18,6 @@ class HeroSectionController extends Controller
 
         return view('admin.hero-section.index', compact('slides'));
     }
-
-    // ... existing create, store, edit, update methods ...
 
     public function updateSort(Request $request)
     {
@@ -44,7 +42,6 @@ class HeroSectionController extends Controller
     {
         $slide = HeroSlide::findOrFail($id);
 
-        // Delete associated image
         if ($slide->image) {
             $this->deleteImage($slide->image);
         }
@@ -75,21 +72,23 @@ class HeroSectionController extends Controller
 
     private function uploadImage($file): string
     {
-        $filename = uniqid() . '_' . time();
-        $filename .= '.' . $file->getClientOriginalExtension();
+        $uploadPath = public_path('storage/hero_slide');
+        
+        if (!File::exists($uploadPath)) {
+            File::makeDirectory($uploadPath, 0755, true);
+        }
 
-        $file->storeAs('hero_slide', $filename, 'public');
+        $filename = uniqid() . '_' . time() . '.' . $file->getClientOriginalExtension();
+        $file->move($uploadPath, $filename);
 
         return $filename;
     }
 
-
-
     private function deleteImage($fileName)
     {
-        $filePath = public_path('assets/uploads/hero_slide/' . $fileName);
-        if (file_exists($filePath)) {
-            unlink($filePath);
+        $filePath = public_path('storage/hero_slide/' . $fileName);
+        if (File::exists($filePath)) {
+            File::delete($filePath);
         }
     }
 
@@ -112,7 +111,7 @@ class HeroSectionController extends Controller
             'price_text' => 'nullable|string|max:50',
             'sort_order' => 'nullable|integer|min:0',
             'status' => 'required|in:active,inactive',
-            'image' => 'required|image|mimes:jpeg,png,jpg,gif,webp|max:5120', // 5MB
+            'image' => 'required|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
         ], [
             'title.required' => 'Title is required.',
             'title.max' => 'Title must be less than 255 characters.',
@@ -129,12 +128,10 @@ class HeroSectionController extends Controller
             'sort_order.integer' => 'Sort order must be a number.',
         ]);
 
-        // Handle image upload
         if ($request->hasFile('image')) {
             $validated['image'] = $this->uploadImage($request->file('image'));
         }
 
-        // Set default sort order if not provided
         $validated['sort_order'] = $validated['sort_order'] ?? 0;
 
         HeroSlide::create($validated);
@@ -164,7 +161,7 @@ class HeroSectionController extends Controller
             'price_text' => 'nullable|string|max:50',
             'sort_order' => 'nullable|integer|min:0',
             'status' => 'required|in:active,inactive',
-            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120', // 5MB
+            'image' => 'nullable|image|mimes:jpeg,png,jpg,gif,webp|max:5120',
         ], [
             'title.required' => 'Title is required.',
             'title.max' => 'Title must be less than 255 characters.',
@@ -180,9 +177,7 @@ class HeroSectionController extends Controller
             'sort_order.integer' => 'Sort order must be a number.',
         ]);
 
-        // Handle image upload
         if ($request->hasFile('image')) {
-            // Delete old image
             if ($slide->image) {
                 $this->deleteImage($slide->image);
             }
@@ -191,7 +186,6 @@ class HeroSectionController extends Controller
             $validated['image'] = $slide->image;
         }
 
-        // Set default sort order if not provided
         $validated['sort_order'] = $validated['sort_order'] ?? $slide->sort_order ?? 0;
 
         $slide->update($validated);

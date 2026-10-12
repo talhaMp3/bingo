@@ -6,8 +6,7 @@ use App\Models\LandingPage;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use App\Http\Controllers\Controller;
-use Illuminate\Support\Facades\Storage;
-
+use Illuminate\Support\Facades\File;
 
 class LandingPageController extends Controller
 {
@@ -46,25 +45,21 @@ class LandingPageController extends Controller
             'feature_images.*' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048'
         ]);
 
-        // Handle banner image upload
         if ($request->hasFile('banner_image')) {
-            $validated['banner_image'] = $this->uploadImage($request->file('banner_image'), 'banner');
+            $validated['banner_image'] = $this->uploadImage($request->file('banner_image'), 'landing');
         }
 
-        // Handle circle image upload
         if ($request->hasFile('circle_image')) {
-            $validated['circle_image'] = $this->uploadImage($request->file('circle_image'), 'circle');
+            $validated['circle_image'] = $this->uploadImage($request->file('circle_image'), 'landing');
         }
 
-        // Handle features with images
         $featuresArray = [];
         if ($request->has('features') && is_array($request->features)) {
             foreach ($request->features as $index => $feature) {
                 $featureIcon = '';
 
-                // Check if new image uploaded for this feature
                 if ($request->hasFile("feature_images.{$index}")) {
-                    $featureIcon = $this->uploadImage($request->file("feature_images.{$index}"), "feature_{$index}");
+                    $featureIcon = $this->uploadImage($request->file("feature_images.{$index}"), "landing");
                 }
 
                 if (!empty($feature['text']) || !empty($featureIcon)) {
@@ -104,41 +99,34 @@ class LandingPageController extends Controller
             'feature_images.*' => 'nullable|image|mimes:jpeg,png,jpg,gif|max:2048'
         ]);
 
-        // Handle banner image upload
         if ($request->hasFile('banner_image')) {
-            // Delete old image
             if ($landingPage->banner_image) {
                 $this->deleteImage($landingPage->banner_image);
             }
-            $validated['banner_image'] = $this->uploadImage($request->file('banner_image'), 'banner');
+            $validated['banner_image'] = $this->uploadImage($request->file('banner_image'), 'landing');
         } else {
             $validated['banner_image'] = $landingPage->banner_image;
         }
 
-        // Handle circle image upload
         if ($request->hasFile('circle_image')) {
-            // Delete old image
             if ($landingPage->circle_image) {
                 $this->deleteImage($landingPage->circle_image);
             }
-            $validated['circle_image'] = $this->uploadImage($request->file('circle_image'), 'circle');
+            $validated['circle_image'] = $this->uploadImage($request->file('circle_image'), 'landing');
         } else {
             $validated['circle_image'] = $landingPage->circle_image;
         }
 
-        // Handle features with images
         $featuresArray = [];
         if ($request->has('features') && is_array($request->features)) {
             foreach ($request->features as $index => $feature) {
-                $featureIcon = $feature['icon'] ?? ''; // existing icon
+                $featureIcon = $feature['icon'] ?? '';
 
-                // Check if new image uploaded for this feature
                 if ($request->hasFile("feature_images.{$index}")) {
-                    // Delete old feature icon if exists
                     if (!empty($featureIcon)) {
                         $this->deleteImage($featureIcon);
                     }
-                    $featureIcon = $this->uploadImage($request->file("feature_images.{$index}"), "feature_{$index}");
+                    $featureIcon = $this->uploadImage($request->file("feature_images.{$index}"), "landing");
                 }
 
                 if (!empty($feature['text']) || !empty($featureIcon)) {
@@ -162,7 +150,6 @@ class LandingPageController extends Controller
     {
         $landingPage = LandingPage::findOrFail($id);
 
-        // Delete associated images
         if ($landingPage->banner_image) {
             $this->deleteImage($landingPage->banner_image);
         }
@@ -170,7 +157,6 @@ class LandingPageController extends Controller
             $this->deleteImage($landingPage->circle_image);
         }
 
-        // Delete feature images
         if ($landingPage->features) {
             $features = json_decode($landingPage->features, true);
             if (is_array($features)) {
@@ -188,17 +174,19 @@ class LandingPageController extends Controller
             ->with('success', 'Landing Page deleted successfully!');
     }
 
-
     private function uploadImage($file, string $folder = 'landing'): string
     {
+        $uploadPath = public_path('storage/' . $folder);
+        
+        if (!File::exists($uploadPath)) {
+            File::makeDirectory($uploadPath, 0755, true);
+        }
+
         $filename = uniqid() . '_' . time() . '.' . $file->getClientOriginalExtension();
+        $file->move($uploadPath, $filename);
 
-        // storage/app/public/{folder}/{filename}
-        $file->storeAs($folder, $filename, 'public');
-
-        return $filename; // DB stores only the filename
+        return $filename;
     }
-
 
     private function deleteImage(?string $filename, string $folder = 'landing'): void
     {
@@ -206,6 +194,9 @@ class LandingPageController extends Controller
             return;
         }
 
-        Storage::disk('public')->delete($folder . '/' . $filename);
+        $filePath = public_path('storage/' . $folder . '/' . $filename);
+        if (File::exists($filePath)) {
+            File::delete($filePath);
+        }
     }
 }

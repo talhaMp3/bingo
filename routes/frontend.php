@@ -133,7 +133,7 @@ Route::name('customer.')->group(function () {
         });
     });
 });
-
+Route::post('/customer/ajax-login', [CustomerAuthController::class, 'ajaxLogin'])->name('customer.ajax.login');
 /*
 |--------------------------------------------------------------------------
 | Order success page

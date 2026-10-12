@@ -275,7 +275,7 @@
                                             <div class="mt-3">
                                                 <label class="form-label small text-muted">Current Image:</label>
                                                 <div>
-                                                    <img src="{{ asset('assets/uploads/hero_slide/' . $slide->image) }}"
+                                                    <img src="{{ asset('storage/hero_slide/' . $slide->image) }}"
                                                         alt="Current slide image"
                                                         class="preview-image"
                                                         id="currentImage">

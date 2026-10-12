@@ -159,6 +159,39 @@
                                             <img id="previewImg" src="" alt="Image preview" class="preview-image">
                                         </div>
                                     </div>
+                                <div class="mb-4">
+                                    <label for="metaImage" class="form-label fw-semibold">Banner Image</label>
+                                    <input type="file"
+                                           class="form-control @error('banner_image') is-invalid @enderror"
+                                           name="banner_image"
+                                           id="metaImage"
+                                           accept="image/jpeg,image/png,image/gif,image/webp">
+                                    <div class="form-text">
+                                        Upload an image (JPEG, PNG, GIF, WebP - max 5MB)
+                                    </div>
+                                    @error('banner_image')
+                                        <div class="invalid-feedback d-block">{{ $message }}</div>
+                                    @enderror
+
+                                    {{-- Existing Image Preview --}}
+                                    @if(isset($category) && $category->banner_image)
+                                        <div class="mt-3">
+                                            <label class="form-label small text-muted">Current Image:</label>
+                                            <div>
+                                                <img src="{{ asset('storage/categories/'.$category->banner_image) }}"
+                                                     alt="Current image"
+                                                     class="preview-image" style="width:300px">
+                                            </div>
+                                        </div>
+                                    @endif
+
+                                    <!-- New Image Preview -->
+                                    <div id="metaImagePreview" class="mt-3" style="display: none;">
+                                        <label class="form-label small text-muted">New Image Preview:</label>
+                                        <div>
+                                            <img id="metaImagePreviewImg" src="" alt="Image preview" class="preview-image" style="width:250px;">
+                                        </div>
+                                    </div>
                                 </div>
                             </div>
                         </div>
@@ -360,6 +393,44 @@
             reader.onload = function (event) {
                 $previewImg.attr('src', event.target.result);
                 $previewBlock.show();
+            };
+            reader.readAsDataURL(file);
+        });
+        // -------- META IMAGE PREVIEW --------
+        var $metaImageInput   = $('#metaImage');
+        var $metaImagePreviewBlock = $('#metaImagePreview');
+        var $metaImagePreviewImg   = $('#metaImagePreviewImg');
+
+        $metaImageInput.on('change', function (e) {
+            var file = this.files[0];
+            if (!file) {
+                $metaImagePreviewBlock.hide();
+                $metaImagePreviewImg.attr('src', '');
+                return;
+            }
+
+            // Basic validation (5MB, image only)
+            var allowedTypes = ['image/jpeg', 'image/png', 'image/gif', 'image/webp'];
+            if ($.inArray(file.type, allowedTypes) === -1) {
+                alert('Invalid file type. Allowed: JPG, PNG, GIF, WebP.');
+                $metaImageInput.val('');
+                $metaImagePreviewBlock.hide();
+                $metaImagePreviewImg.attr('src', '');
+                return;
+            }
+
+            if (file.size > 5 * 1024 * 1024) {
+                alert('File size must be less than 5MB.');
+                $metaImageInput.val('');
+                $metaImagePreviewBlock.hide();
+                $metaImagePreviewImg.attr('src', '');
+                return;
+            }
+
+            var reader = new FileReader();
+            reader.onload = function (event) {
+                $metaImagePreviewImg.attr('src', event.target.result);
+                $metaImagePreviewBlock.show();
             };
             reader.readAsDataURL(file);
         });

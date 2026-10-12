@@ -6,6 +6,7 @@ use App\Models\Customer;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Validator;
 
 class CustomerAuthController extends Controller
 {
@@ -103,5 +104,69 @@ class CustomerAuthController extends Controller
         $request->session()->regenerateToken();
 
         return redirect()->route('customer.login');
+    }
+
+    public function ajaxLogin(Request $request)
+    {
+        // Validate request is AJAX
+        if (!$request->ajax()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Invalid request'
+            ], 400);
+        }
+
+        // Validate input
+        $validator = Validator::make($request->all(), [
+            'email'    => ['required', 'email'],
+            'password' => ['required'],
+        ]);
+
+        if ($validator->fails()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'Validation failed',
+                'errors'  => $validator->errors()
+            ], 422);
+        }
+
+        $credentials = $request->only('email', 'password');
+
+        // Check if customer exists
+        if (!Customer::where('email', $credentials['email'])->exists()) {
+            return response()->json([
+                'success' => false,
+                'message' => 'These credentials do not match our records.',
+                'errors'  => ['email' => ['These credentials do not match our records.']]
+            ], 401);
+        }
+
+        // Optional: only active customers
+        $credentials['status'] = 'active';
+
+        $remember = $request->boolean('remember_me', false);
+
+        // Attempt login
+        if ($this->guard()->attempt($credentials, $remember)) {
+            $request->session()->regenerate();
+
+            // Update last login
+            $this->guard()->user()->update([
+                'last_login' => now(),
+                'login_type' => 'email',
+            ]);
+
+            return response()->json([
+                'success'     => true,
+                'message'     => 'Login successful! Redirecting...',
+                'redirect_to' => $request->input('redirect_to', route('customer.dashboard'))
+            ], 200);
+        }
+
+        return response()->json([
+            'success' => false,
+            'message' => 'Invalid credentials or account inactive.',
+            'errors'  => ['email' => ['Invalid credentials or account inactive.']]
+        ], 401);
     }
 }

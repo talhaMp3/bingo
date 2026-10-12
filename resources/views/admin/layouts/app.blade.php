@@ -471,6 +471,12 @@
                 <i class="bi bi-text-paragraph"></i>
                 <span>Text Sliders</span>
             </a>
+               <a href="{{ route('admin.blogs.index') }}"
+               class="nav-link {{ request()->routeIs('admin.blogs.*') ? 'active' : '' }}">
+                <i class="bi bi-layout-text-window-reverse"></i>
+                <span>blogs</span>
+            </a>
+
         </div>
 
         {{-- OPERATIONS --}}

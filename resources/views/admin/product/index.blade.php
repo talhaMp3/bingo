@@ -136,7 +136,7 @@
                                     <div class="d-flex flex-column">
                                         <span class="fw-semibold text-dark">{{ $product->name }}</span>
                                         <small class="text-muted">
-                                            {{ Str::limit($product->short_description, 60) }}
+                                            {!! Str::limit($product->short_description, 60) !!}
                                         </small>
                                     </div>
                                 </td>
@@ -162,9 +162,17 @@
                                     </div>
                                 </td>
                                 <td>
-                                    <span class="fw-semibold {{ $product->stock_quantity > 0 ? 'text-success' : 'text-danger' }}">
-                                        {{ $product->stock_quantity }}
-                                    </span>
+
+@if ($product->stock_quantity > 0)
+    <span class="badge bg-success fw-semibold">
+        In Stock
+    </span>
+@else
+    <span class="badge bg-danger fw-semibold">
+        Out of Stock
+    </span>
+@endif
+
                                 </td>
                                 <td>
                                     <span class="badge {{ $product->status === 'active' ? 'bg-success' : ($product->status === 'inactive' ? 'bg-secondary' : 'bg-warning') }}">

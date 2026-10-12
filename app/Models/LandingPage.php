@@ -31,4 +31,8 @@ class LandingPage extends Model
     {
         return json_decode($this->features, true) ?? [];
     }
+    public function scopeActive($query)
+    {
+        return $query->where('status', 'active');
+    }
 }

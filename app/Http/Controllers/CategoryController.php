@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Category;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
@@ -102,6 +102,7 @@ class CategoryController extends Controller
             'meta_description' => ['nullable', 'string', 'max:160'],
             'slug' => ['nullable', 'regex:/^[a-z0-9-]+$/', 'max:255', 'unique:categories,slug'],
             'image' => ['nullable', 'image', 'mimes:jpeg,jpg,png,gif', 'max:5120'],
+            'banner_image' => ['nullable', 'image', 'mimes:jpeg,jpg,png,gif', 'max:5120'],
         ]);
 
         // Auto-generate slug if empty
@@ -112,6 +113,11 @@ class CategoryController extends Controller
         // Handle image upload
         if ($request->hasFile('image')) {
             $data['image'] = $this->handleImageUpload($request->file('image'));
+        }
+
+        // Handle meta image upload
+        if ($request->hasFile('banner_image')) {
+            $data['banner_image'] = $this->handleImageUpload($request->file('banner_image'));
         }
 
         Category::create($data);
@@ -158,6 +164,7 @@ class CategoryController extends Controller
             'meta_description' => ['nullable', 'string', 'max:160'],
             'slug' => ['nullable', 'regex:/^[a-z0-9-]+$/', 'max:255', Rule::unique('categories')->ignore($category->id)],
             'image' => ['nullable', 'image', 'mimes:jpeg,jpg,png,gif', 'max:5120'],
+            'banner_image' => ['nullable', 'image', 'mimes:jpeg,jpg,png,gif', 'max:5120'],
         ]);
 
         // Auto-generate slug if empty
@@ -168,10 +175,25 @@ class CategoryController extends Controller
         // Handle image upload
         if ($request->hasFile('image')) {
             // Delete old image
-            if ($category->image && Storage::disk('public')->exists('categories/' . $category->image)) {
-                Storage::disk('public')->delete('categories/' . $category->image);
+            if ($category->image) {
+                $oldImagePath = public_path('storage/categories/' . $category->image);
+                if (File::exists($oldImagePath)) {
+                    File::delete($oldImagePath);
+                }
             }
             $data['image'] = $this->handleImageUpload($request->file('image'));
+        }
+
+        // Handle meta image upload
+        if ($request->hasFile('banner_image')) {
+            // Delete old meta image
+            if ($category->banner_image) {
+                $oldMetaImagePath = public_path('storage/categories/' . $category->banner_image);
+                if (File::exists($oldMetaImagePath)) {
+                    File::delete($oldMetaImagePath);
+                }
+            }
+            $data['banner_image'] = $this->handleImageUpload($request->file('banner_image'));
         }
 
         $category->update($data);
@@ -198,8 +220,17 @@ class CategoryController extends Controller
         }
 
         // Delete image if exists
-        if ($category->image && Storage::disk('public')->exists('categories/' . $category->image)) {
-            Storage::disk('public')->delete('categories/' . $category->image);
+        if ($category->image) {
+            $imagePath = public_path('storage/categories/' . $category->image);
+            if (File::exists($imagePath)) {
+                File::delete($imagePath);
+            }
+        }
+        if ($category->banner_image) {
+            $imagePath = public_path('storage/categories/' . $category->banner_image);
+            if (File::exists($imagePath)) {
+                File::delete($imagePath);
+            }
         }
 
         $category->delete();
@@ -213,10 +244,14 @@ class CategoryController extends Controller
 
     private function handleImageUpload($file): string
     {
-        $filename = uniqid() . '_' . time();
-        $filename .= '.' . $file->getClientOriginalExtension();
+        $uploadPath = public_path('storage/categories');
+        
+        if (!File::exists($uploadPath)) {
+            File::makeDirectory($uploadPath, 0755, true);
+        }
 
-        $file->storeAs('categories', $filename, 'public');
+        $filename = uniqid() . '_' . time() . '.' . $file->getClientOriginalExtension();
+        $file->move($uploadPath, $filename);
 
         return $filename;
     }

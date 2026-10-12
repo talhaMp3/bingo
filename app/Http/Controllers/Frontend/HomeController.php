@@ -9,6 +9,7 @@ use App\Models\BrandLogo;
 use App\Models\HeroSlide;
 use App\Models\HeroBanner;
 use App\Models\TextSlider;
+use App\Models\LandingPage;
 use App\Http\Controllers\Controller;
 use App\Models\Blogs; // <-- add this
 
@@ -40,6 +41,8 @@ class HomeController extends Controller
         $textSliders = TextSlider::active()->orderBy('sort_order', 'ASC')->latest()->get();
         $brands      = BrandLogo::active()->orderBy('sort_order', 'ASC')->get();
         $categorys   = Category::active()->whereNull('parent_id')->get();
+        $landingPage = LandingPage::active()->latest()->first();
+
 
         // Left column features
         $left = Feature::where('type', 'feature')
@@ -70,6 +73,7 @@ class HomeController extends Controller
 
         return view('frontend.index', compact(
             'featuredProducts',
+            'landingPage',
             'heroSlides',
             'heroBanner',
             'textSliders',

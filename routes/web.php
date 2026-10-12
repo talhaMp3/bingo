@@ -27,29 +27,20 @@ use App\Http\Controllers\Frontend\ContactController;
 |
 */
 
-
-
-// Auth::routes();
-
-// Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
-
+// Admin Authentication Routes (No middleware - public access for login)
 Route::prefix('admin')->group(function () {
     Auth::routes([
-        'register' => true,
+        'register' => false,
         'reset'    => false,
         'verify'   => false,
     ]);
-
-    Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])
-        ->name('admin.home');
 });
 
+// Protected Admin Routes (Requires Authentication)
+Route::prefix('admin')->middleware(['auth'])->name('admin.')->group(function () {
 
-// Route::get('admin/category/create', [CategoryController::class, 'create'])->name('category.create');
-
-
-Route::prefix('admin')->name('admin.')->group(function () {
-
+    // Admin Home/Dashboard
+    Route::get('/home', [App\Http\Controllers\HomeController::class, 'index'])->name('home');
 
     // Blog CRUD Routes
     Route::resource('blogs', BlogController::class);
@@ -61,6 +52,7 @@ Route::prefix('admin')->name('admin.')->group(function () {
     Route::post('blogs/bulk-action', [BlogController::class, 'bulkAction'])
         ->name('blogs.bulk-action');
 
+    // Categories & Products
     Route::resource('categories', CategoryController::class);
     Route::resource('products', ProductController::class);
 
@@ -74,31 +66,34 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::get('/{id}/invoice', [OrderController::class, 'invoice'])->name('invoice');
     });
 
+    // Customers Management
     Route::prefix('customers')->name('customers.')->group(function () {
-
         Route::get('/', [CustomerController::class, 'index'])->name('index');
         Route::get('/export', [CustomerController::class, 'export'])->name('export');
-        // Put fixed routes BEFORE dynamic ID route
         Route::put('/{id}/status', [CustomerController::class, 'updateStatus'])->name('updateStatus');
         Route::put('/{id}/ban', [CustomerController::class, 'banCustomer'])->name('ban');
-
         Route::get('/{id}', [CustomerController::class, 'show'])->name('show');
     });
 
+    // Landing Page
     Route::resource('landing-page', LandingPageController::class);
 
+    // Text Sliders
     Route::resource('text-sliders', TextSliderController::class);
     Route::post('text-sliders/update-sort', [TextSliderController::class, 'updateSort'])->name('text-sliders.update-sort');
     Route::put('text-sliders/{id}/status', [TextSliderController::class, 'updateStatus'])->name('text-sliders.update-status');
 
+    // Hero Section
     Route::resource('hero-section', HeroSectionController::class);
     Route::put('hero-section/{id}/status', [HeroSectionController::class, 'updateStatus'])->name('hero-section.update-status');
     Route::post('hero-section/update-sort', [HeroSectionController::class, 'updateSort'])->name('hero-section.update-sort');
 
+    // Hero Banners
     Route::resource('hero-banners', HeroBannerController::class);
     Route::post('hero-banners/update-sort', [HeroBannerController::class, 'updateSort'])->name('hero-banners.update-sort');
     Route::put('hero-banners/{id}/status', [HeroBannerController::class, 'updateStatus'])->name('hero-banners.update-status');
 
+    // Feature Section
     Route::prefix('feature-section')->name('feature-section.')->group(function () {
         Route::get('/', [FeatureSectionController::class, 'index'])->name('index');
         Route::get('/create', [FeatureSectionController::class, 'create'])->name('create');
@@ -112,15 +107,16 @@ Route::prefix('admin')->name('admin.')->group(function () {
         Route::put('/{id}/update-status', [FeatureSectionController::class, 'updateStatus'])->name('update-status');
     });
 
+    // Brand Logos
     Route::resource('brand-logos', BrandLogoController::class);
     Route::put('brand-logos/{brand}/update-status', [BrandLogoController::class, 'updateStatus'])->name('brand-logos.update-status');
-    Route::get('/contact-message', [ContactController::class, 'adminIndex'])->name('contact.index');
-
-    // Custom routes
     Route::post('/update-sort', [BrandLogoController::class, 'updateSort'])->name('update-sort');
     Route::patch('/{brand}/update-status', [BrandLogoController::class, 'updateStatus'])->name('update-status');
 
+    // Contact Messages
+    Route::get('/contact-message', [ContactController::class, 'adminIndex'])->name('contact.index');
 
+    // Order Tracking
     Route::prefix('order-tracking')->name('order-tracking.')->group(function () {
         Route::get('/', [OrderTrackingController::class, 'index'])->name('index');
         Route::get('/create', [OrderTrackingController::class, 'create'])->name('create');

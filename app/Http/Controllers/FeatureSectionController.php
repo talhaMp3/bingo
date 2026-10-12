@@ -4,7 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Feature;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\File;
 
 class FeatureSectionController extends Controller
 {
@@ -74,7 +74,6 @@ class FeatureSectionController extends Controller
             $data['title']       = $request->title;
             $data['description'] = $request->description;
 
-            // Store in storage/app/public/feature, save ONLY filename in DB
             if ($request->hasFile('icon')) {
                 $data['icon_path'] = $this->handleImageUpload(
                     $request->file('icon'),
@@ -84,7 +83,6 @@ class FeatureSectionController extends Controller
         }
 
         if ($request->type === 'center') {
-            // Store in storage/app/public/cyclecity-images, save ONLY filename in DB
             if ($request->hasFile('main_image')) {
                 $data['main_image_path'] = $this->handleImageUpload(
                     $request->file('main_image'),
@@ -144,9 +142,11 @@ class FeatureSectionController extends Controller
             $data['description'] = $request->description;
 
             if ($request->hasFile('icon')) {
-                // Delete old icon: old value is just filename, stored in "feature" folder
                 if ($item->icon_path) {
-                    Storage::disk('public')->delete('feature/' . $item->icon_path);
+                    $oldPath = public_path('storage/feature/' . $item->icon_path);
+                    if (File::exists($oldPath)) {
+                        File::delete($oldPath);
+                    }
                 }
 
                 $data['icon_path'] = $this->handleImageUpload(
@@ -158,9 +158,11 @@ class FeatureSectionController extends Controller
 
         if ($request->type === 'center') {
             if ($request->hasFile('main_image')) {
-                // Delete old main image: old value is just filename, stored in "cyclecity-images" folder
                 if ($item->main_image_path) {
-                    Storage::disk('public')->delete('cyclecity-images/' . $item->main_image_path);
+                    $oldPath = public_path('storage/cyclecity-images/' . $item->main_image_path);
+                    if (File::exists($oldPath)) {
+                        File::delete($oldPath);
+                    }
                 }
 
                 $data['main_image_path'] = $this->handleImageUpload(
@@ -184,14 +186,18 @@ class FeatureSectionController extends Controller
         try {
             $item = Feature::findOrFail($id);
 
-            // Delete associated files from storage.
-            // DB contains only filename, not folder.
             if ($item->icon_path) {
-                Storage::disk('public')->delete('feature/' . $item->icon_path);
+                $iconPath = public_path('storage/feature/' . $item->icon_path);
+                if (File::exists($iconPath)) {
+                    File::delete($iconPath);
+                }
             }
 
             if ($item->main_image_path) {
-                Storage::disk('public')->delete('cyclecity-images/' . $item->main_image_path);
+                $imagePath = public_path('storage/cyclecity-images/' . $item->main_image_path);
+                if (File::exists($imagePath)) {
+                    File::delete($imagePath);
+                }
             }
 
             $item->delete();
@@ -257,17 +263,20 @@ class FeatureSectionController extends Controller
 
     /**
      * Centralized image upload handler
-     * Stores file in storage/app/public/{folder}
-     * and returns only the filename (e.g. "abc123_1712345678.jpg")
+     * Stores file in public/storage/{folder}
+     * and returns only the filename
      */
     private function handleImageUpload($file, string $folder = 'feature'): string
     {
+        $uploadPath = public_path('storage/' . $folder);
+        
+        if (!File::exists($uploadPath)) {
+            File::makeDirectory($uploadPath, 0755, true);
+        }
+
         $filename = uniqid() . '_' . time() . '.' . $file->getClientOriginalExtension();
+        $file->move($uploadPath, $filename);
 
-        // File will be at: storage/app/public/{folder}/{filename}
-        $file->storeAs($folder, $filename, 'public');
-
-        // We store only the filename in DB
         return $filename;
     }
 }

@@ -58,7 +58,10 @@
                 <h5>Bill To:</h5>
                 <strong>{{$order->customer->full_name}}</strong><br>
                 {{$order->customer->email}}<br>
-                {{$order->customer->phone}}
+                @if ($order->customer->phone)
+                {{$order->customer->phone}} <br>
+                @endif
+                {{json_decode($order->shipping_address)->phone}}
             </div>
             <div class="col-md-6">
                 <h5>Ship To:</h5>
@@ -118,7 +121,7 @@
                     <span> {{$order->payment_status}} </span>
 
                     <br>
-                    <strong>Transaction ID:</strong> {{$order->payment->transaction_id}}
+                    <strong>Transaction ID:</strong> {{$order->payment->transaction_id ?? 'N/A'}}
                 </p>
             </div>
             <div class="col-md-6 text-end">

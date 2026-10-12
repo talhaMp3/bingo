@@ -120,36 +120,31 @@
                         <nav class="dashboard-nav">
                             <ul class="list-unstyled">
                                 <li class="mb-2">
-                                    <a href="{{ route('customer.dashboard') }}"
-                                       class="d-flex align-items-center gap-3 p-3 radius-8 text-n700 hover-bg-n50">
+                                    <a href="{{route('customer.dashboard')}}" class="d-flex align-items-center gap-3 p-3 radius-8 text-n700 hover-bg-n50 ">
                                         <i class="ph ph-squares-four"></i>
                                         Dashboard
                                     </a>
                                 </li>
                                 <li class="mb-2">
-                                    <a href="#"
-                                       class="d-flex align-items-center gap-3 p-3 radius-8 text-n700 hover-bg-n50">
+                                    <a href="{{route('customer.order')}}" class="d-flex align-items-center gap-3 p-3 radius-8 bg-primary-50 text-primary-600 fw-medium ">
                                         <i class="ph ph-shopping-cart-simple"></i>
                                         Orders
                                     </a>
                                 </li>
                                 <li class="mb-2">
-                                    <a href="{{ route('customer.addresses.index') }}"
-                                       class="d-flex align-items-center gap-3 p-3 radius-8 bg-primary-50 text-primary-600 fw-medium active">
+                                    <a href="{{route('customer.addresses.index')}}" class="d-flex align-items-center gap-3 p-3 radius-8 text-n700 hover-bg-n50 active" >
                                         <i class="ph ph-map-pin"></i>
                                         Addresses
                                     </a>
                                 </li>
                                 <li class="mb-2">
-                                    <a href="#"
-                                       class="d-flex align-items-center gap-3 p-3 radius-8 text-n700 hover-bg-n50">
+                                    <a href="{{route('customer.profile.edit')}}" class="d-flex align-items-center gap-3 p-3 radius-8 text-n700 hover-bg-n50">
                                         <i class="ph ph-user-circle"></i>
                                         Account details
                                     </a>
                                 </li>
                                 <li>
-                                    <a href="#"
-                                       class="d-flex align-items-center gap-3 p-3 radius-8 text-n700 hover-bg-n50">
+                                    <a href="{{ route('customer.logout') }}" class="d-flex align-items-center gap-3 p-3 radius-8 text-n700 hover-bg-n50">
                                         <i class="ph ph-sign-out"></i>
                                         Logout
                                     </a>
@@ -158,6 +153,7 @@
                         </nav>
                     </div>
                 </div>
+
 
                 <!-- Main Content -->
                 <div class="col-xl-9 col-lg-8">

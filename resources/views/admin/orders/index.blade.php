@@ -164,7 +164,8 @@
                                         <br><small class="text-muted">{{ $order->customer->email }}</small>
                                         @if($order->customer->phone)
                                             <br><small class="text-muted">{{ $order->customer->phone }}</small>
-                                        @endif
+                                            @endif
+                                            <br><small class="text-muted"><a href="tel:+91 {!! parsePhone($order->shipping_address) !!}">{!! parsePhone($order->shipping_address) !!}</a></small>
                                     </div>
                                 </td>
                                 <td>
@@ -295,17 +296,22 @@
                 </table>
             </div>
         </div>
-        @if($orders->total() > 0)
-            <div class="card-footer bg-white">
-                <div class="d-flex justify-content-between align-items-center">
-                    <span class="text-muted">
-                        Showing {{ $orders->firstItem() }} to {{ $orders->lastItem() }}
-                        of {{ $orders->total() }} entries
-                    </span>
+     @if ($orders->total() > 0)
+    <div class="card-footer bg-white">
+        <div class="row align-items-center">
+            <div class="col-md-6 text-muted">
+                Showing {{ $orders->firstItem() }} to {{ $orders->lastItem() }}
+                of {{ $orders->total() }} entries
+            </div>
+            <div class="col-md-6">
+                <div class="d-flex justify-content-end">
                     {{ $orders->appends(request()->query())->links() }}
                 </div>
             </div>
-        @endif
+        </div>
+    </div>
+@endif
+
     </div>
 </div>
 
@@ -368,6 +374,15 @@ function parseShippingAddress($addressJson) {
         return $formatted;
     }
     return 'Address not available';
+}
+function parsePhone($addressJson) {
+    $address = json_decode($addressJson, true);
+    if (is_array($address)) {
+        $formatted = '';
+        if (!empty($address['phone'])) $formatted .= $address['phone'] ;
+        return $formatted;
+    }
+    return 'Phone not available';
 }
 @endphp
 @endsection

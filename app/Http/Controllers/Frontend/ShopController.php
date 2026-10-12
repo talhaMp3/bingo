@@ -55,7 +55,7 @@ class ShopController extends Controller
                         ->orWhere('tags', 'LIKE', "%{$searchQuery}%");
                 });
             } else {
-                $query->where('is_featured', 1);
+                // $query->where('is_featured', 1);
             }
 
             // Category + all children
@@ -71,8 +71,8 @@ class ShopController extends Controller
                 }
             }
 
-            $featuredProducts = $query->latest()->paginate(12);
-
+            $featuredProducts = $query->latest()->paginate(20);
+// dd($featuredProducts);
             return view('frontend.shop', [
                 'featuredProducts' => $featuredProducts,
                 'category'         => $category,
@@ -96,7 +96,7 @@ class ShopController extends Controller
             $userId = auth('customer')->id();
 
             $query = Product::active()
-                ->where('is_featured', 1)
+                // ->where('is_featured', 1)
                 ->with(['category', 'brand'])
                 ->when($userId, function ($q) use ($userId) {
                     $q->withExists([
@@ -125,8 +125,8 @@ class ShopController extends Controller
                 $query->whereIn('category_id', $categoryIds);
             }
 
-            $featuredProducts = $query->latest()->get();
-
+            $featuredProducts = $query->latest()->paginate(20);
+            // dd($featuredProducts);
             return view('frontend.shop', [
                 'featuredProducts' => $featuredProducts,
                 'category'         => $category,

@@ -449,7 +449,9 @@
     }
 </style>
 
-<script src="https://cdn.tiny.cloud/1/jfgbu38crkdjwxkyhy118dhqk8afn6maw96t7o92t4dhuyyt/tinymce/6/tinymce.min.js"></script>
+<!-- Place the first <script> tag in your HTML's <head> -->
+<script src="https://cdn.tiny.cloud/1/jfgbu38crkdjwxkyhy118dhqk8afn6maw96t7o92t4dhuyyt/tinymce/8/tinymce.min.js" referrerpolicy="origin" crossorigin="anonymous"></script>
+
 
 <script>
 // Initialize TinyMCE

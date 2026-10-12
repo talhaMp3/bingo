@@ -15,6 +15,7 @@ class Category extends Model
         'status',
         'meta_title',
         'meta_description',
+        'banner_image'
     ];
 
 

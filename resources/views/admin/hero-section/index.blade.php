@@ -53,7 +53,7 @@
                                 <div class="d-flex align-items-center gap-3">
                                     <i class="bi bi-grip-vertical drag-handle" style="cursor: move;"></i>
                                     @if($slide->image)
-                                        <img src="{{ asset('assets/uploads/hero_slide/' . $slide->image) }}" 
+                                        <img src="{{ asset('storage/hero_slide/' . $slide->image) }}" 
                                              alt="slide image"
                                              class="slide-thumbnail"
                                              style="height:50px; width:auto; object-fit: cover; border-radius: 4px;">

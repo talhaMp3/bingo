@@ -91,11 +91,10 @@
                         {{-- long description --}}
                         <div class="mb-3">
                             <label class="form-label">Product Description *</label>
-                            <textarea class="form-control @error('long_description') is-invalid @enderror"
+                            <textarea class="form-control tinymce-editor @error('long_description') is-invalid @enderror"
                                       id="long_description"
                                       name="long_description"
-                                      rows="6"
-                                      required>{{ old('long_description', $product->long_description ?? '') }}</textarea>
+                                      rows="6">{{ old('long_description', $product->long_description ?? '') }}</textarea>
                             <div class="form-text">Detailed description of features and benefits.</div>
                             @error('long_description')
                                 <div class="invalid-feedback">{{ $message }}</div>
@@ -105,7 +104,7 @@
                         {{-- short description --}}
                         <div class="mb-3">
                             <label class="form-label">Short Description</label>
-                            <textarea class="form-control @error('short_description') is-invalid @enderror"
+                            <textarea class="form-control tinymce-editor @error('short_description') is-invalid @enderror"
                                       id="short_description"
                                       name="short_description"
                                       rows="3">{{ old('short_description', $product->short_description ?? '') }}</textarea>
@@ -310,140 +309,173 @@
                     </div>
                 </div>
 
-                {{-- VARIANTS --}}
-                <div class="card mb-4">
-                    <div class="card-header bg-white d-flex justify-content-between align-items-center">
-                        <h5 class="mb-0 text-dark">
-                            <i class="bi bi-collection me-2"></i>Product Variants
-                        </h5>
-                        <button type="button" class="btn btn-sm btn-outline-secondary" id="add-variant">
-                            <i class="bi bi-plus"></i> Add Variant
-                        </button>
-                    </div>
-                    <div class="card-body">
-                        <div id="variants-container">
-                            @if ($variants->count())
-                                @foreach ($variants as $variant)
-                                    @php
-                                        $vImage = $variant->image ? json_decode($variant->image, true) : [];
-                                    @endphp
-                                    <div class="variant-row mb-4 p-3 border rounded">
-                                        <div class="row">
-                                            <div class="col-md-4 mb-2">
-                                                <label class="form-label">Variant Name</label>
-                                                <input type="text" name="variant_name[]" class="form-control"
-                                                       value="{{ $variant->variant_name }}"
-                                                       placeholder="Size S, Red, etc.">
-                                            </div>
-                                            <div class="col-md-4 mb-2">
-                                                <label class="form-label">Price</label>
-                                                <input type="number" step="0.01" name="variant_price[]"
-                                                       class="form-control"
-                                                       value="{{ $variant->price }}"
-                                                       placeholder="299.99">
-                                            </div>
-                                            <div class="col-md-2 mb-2">
-                                                <label class="form-label">SKU</label>
-                                                <input type="text" name="variant_sku[]" class="form-control"
-                                                       value="{{ $variant->sku }}"
-                                                       placeholder="BIKE-001-S">
-                                            </div>
-                                            <div class="col-md-2 mb-2">
-                                                <label class="form-label">Stock</label>
-                                                <input type="number" name="variant_stock[]" class="form-control"
-                                                       value="{{ $variant->stock_quantity }}"
-                                                       placeholder="10">
-                                            </div>
-                                            <div class="col-md-2 mb-2">
-                                                <label class="form-label">Discount Price</label>
-                                                <input type="number" step="0.01" name="variant_discount_price[]"
-                                                       class="form-control"
-                                                       value="{{ $variant->discount_price }}"
-                                                       placeholder="249.99">
-                                            </div>
-                                            <div class="col-md-4 mb-2">
-                                                <label class="form-label">Image</label>
-                                                @if (!empty($vImage))
-                                                    <div class="mb-2">
-                                                        <img src="{{ asset('storage/products/'.$vImage[0]) }}"
-                                                             class="img-thumbnail"
-                                                             style="width:80px;height:80px;object-fit:cover;">
-                                                    </div>
-                                                @endif
-                                                <input type="file" name="variant_image[]" class="form-control">
-                                            </div>
-                                            <div class="col-md-2 mb-2">
-                                                <label class="form-label">Status</label>
-                                                <select name="variant_status[]" class="form-control">
-                                                    <option value="active"
-                                                        {{ $variant->status === 'active' ? 'selected' : '' }}>Active</option>
-                                                    <option value="inactive"
-                                                        {{ $variant->status === 'inactive' ? 'selected' : '' }}>Inactive</option>
-                                                </select>
-                                            </div>
-                                            <div class="col-md-4 mb-2">
-                                                <label class="form-label">&nbsp;</label>
-                                                <button type="button"
-                                                        class="btn btn-danger btn-sm remove-variant form-control">
-                                                    <i class="bi bi-trash"></i> Remove Variant
-                                                </button>
-                                            </div>
-                                        </div>
-                                    </div>
-                                @endforeach
-                            @else
-                                <div class="variant-row mb-4 p-3 border rounded">
-                                    <div class="row">
-                                        <div class="col-md-4 mb-2">
-                                            <label class="form-label">Variant Name</label>
-                                            <input type="text" name="variant_name[]" class="form-control"
-                                                   placeholder="Size S, Red, etc.">
-                                        </div>
-                                        <div class="col-md-4 mb-2">
-                                            <label class="form-label">Price</label>
-                                            <input type="number" step="0.01" name="variant_price[]"
-                                                   class="form-control" placeholder="299.99">
-                                        </div>
-                                        <div class="col-md-2 mb-2">
-                                            <label class="form-label">SKU</label>
-                                            <input type="text" name="variant_sku[]" class="form-control"
-                                                   placeholder="BIKE-001-S">
-                                        </div>
-                                        <div class="col-md-2 mb-2">
-                                            <label class="form-label">Stock</label>
-                                            <input type="number" name="variant_stock[]" class="form-control"
-                                                   placeholder="10">
-                                        </div>
-                                        <div class="col-md-2 mb-2">
-                                            <label class="form-label">Discount Price</label>
-                                            <input type="number" step="0.01" name="variant_discount_price[]"
-                                                   class="form-control" placeholder="249.99">
-                                        </div>
-                                        <div class="col-md-4 mb-2">
-                                            <label class="form-label">Image</label>
-                                            <input type="file" name="variant_image[]" class="form-control">
-                                        </div>
-                                        <div class="col-md-2 mb-2">
-                                            <label class="form-label">Status</label>
-                                            <select name="variant_status[]" class="form-control">
-                                                <option value="active">Active</option>
-                                                <option value="inactive">Inactive</option>
-                                            </select>
-                                        </div>
-                                        <div class="col-md-4 mb-2">
-                                            <label class="form-label">&nbsp;</label>
-                                            <button type="button"
-                                                    class="btn btn-danger btn-sm remove-variant form-control">
-                                                <i class="bi bi-trash"></i> Remove Variant
-                                            </button>
-                                        </div>
-                                    </div>
+               {{-- VARIANTS SECTION - Replace your existing variants section with this --}}
+<div class="card mb-4">
+    <div class="card-header bg-white d-flex justify-content-between align-items-center">
+        <h5 class="mb-0 text-dark">
+            <i class="bi bi-collection me-2"></i>Product Variants
+        </h5>
+        <button type="button" class="btn btn-sm btn-outline-secondary" id="add-variant">
+            <i class="bi bi-plus"></i> Add Variant
+        </button>
+    </div>
+    <div class="card-body">
+        <div id="variants-container">
+            @if ($variants->count())
+                @foreach ($variants as $variant)
+                    @php
+                        $vImage = $variant->image ? json_decode($variant->image, true) : [];
+                    @endphp
+                    <div class="variant-row mb-4 p-3 border rounded">
+                        <div class="row">
+                            <div class="col-md-4 mb-2">
+                                <label class="form-label">Variant Name</label>
+                                <input type="text" name="variant_name[]" class="form-control"
+                                       value="{{ $variant->variant_name }}"
+                                       placeholder="Size S, Red, etc.">
+                            </div>
+                            <div class="col-md-4 mb-2">
+                                <label class="form-label">Price</label>
+                                <input type="number" step="0.01" name="variant_price[]"
+                                       class="form-control"
+                                       value="{{ $variant->price }}"
+                                       placeholder="299.99">
+                            </div>
+                            <div class="col-md-2 mb-2">
+                                <label class="form-label">SKU</label>
+                                <input type="text" name="variant_sku[]" class="form-control"
+                                       value="{{ $variant->sku }}"
+                                       placeholder="BIKE-001-S">
+                            </div>
+                            <div class="col-md-2 mb-2">
+                                <label class="form-label d-flex justify-content-between align-items-center">
+                                    Stock
+                                </label>
+                                <div class="form-check form-switch m-0">
+                                    <input class="form-check-input variant-stock-toggle" type="checkbox" 
+                                           {{ ($variant->stock_quantity ?? 0) == 999 ? 'checked' : '' }}>
                                 </div>
-                            @endif
+                                <input type="hidden" name="variant_stock[]" 
+                                       class="form-control variant-stock-input"
+                                       value="{{ $variant->stock_quantity ?? 0 }}"
+                                       readonly>
+                            </div>
+                            <div class="col-md-2 mb-2">
+                                <label class="form-label">Discount Price</label>
+                                <input type="number" step="0.01" name="variant_discount_price[]"
+                                       class="form-control"
+                                       value="{{ $variant->discount_price }}"
+                                       placeholder="249.99">
+                            </div>
+                            <div class="col-md-4 mb-2">
+                                <label class="form-label">Image</label>
+                                
+                                {{-- EXISTING IMAGE PREVIEW --}}
+                                @if (!empty($vImage))
+                                    <div class="mb-2 position-relative" style="width: 80px; height: 80px;">
+                                        <img src="{{ asset('storage/products/'.$vImage[0]) }}"
+                                             class="img-thumbnail existing-variant-image"
+                                             style="width:100%;height:100%;object-fit:cover;">
+                                        <button type="button" 
+                                                class="btn btn-danger btn-sm position-absolute top-0 end-0 remove-variant-image"
+                                                style="padding: 2px 6px; font-size: 10px;">
+                                            <i class="bi bi-x"></i>
+                                        </button>
+                                    </div>
+                                    {{-- HIDDEN INPUT TO PRESERVE EXISTING IMAGE --}}
+                                    <input type="hidden" 
+                                           name="variant_existing_image[]" 
+                                           class="variant-existing-image-input"
+                                           value="{{ $variant->image }}">
+                                @else
+                                    <input type="hidden" 
+                                           name="variant_existing_image[]" 
+                                           value="">
+                                @endif
+                                
+                                {{-- FILE INPUT FOR NEW IMAGE --}}
+                                <input type="file" name="variant_image[]" class="form-control variant-image-input">
+                                <small class="text-muted">Upload new image or keep existing</small>
+                            </div>
+                            <div class="col-md-2 mb-2">
+                                <label class="form-label">Status</label>
+                                <select name="variant_status[]" class="form-control">
+                                    <option value="active"
+                                        {{ $variant->status === 'active' ? 'selected' : '' }}>Active</option>
+                                    <option value="inactive"
+                                        {{ $variant->status === 'inactive' ? 'selected' : '' }}>Inactive</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4 mb-2">
+                                <label class="form-label">&nbsp;</label>
+                                <button type="button"
+                                        class="btn btn-danger btn-sm remove-variant form-control">
+                                    <i class="bi bi-trash"></i> Remove Variant
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                @endforeach
+            @else
+                <div class="variant-row mb-4 p-3 border rounded">
+                    <div class="row">
+                        <div class="col-md-4 mb-2">
+                            <label class="form-label">Variant Name</label>
+                            <input type="text" name="variant_name[]" class="form-control"
+                                   placeholder="Size S, Red, etc.">
+                        </div>
+                        <div class="col-md-4 mb-2">
+                            <label class="form-label">Price</label>
+                            <input type="number" step="0.01" name="variant_price[]"
+                                   class="form-control" placeholder="299.99">
+                        </div>
+                        <div class="col-md-2 mb-2">
+                            <label class="form-label">SKU</label>
+                            <input type="text" name="variant_sku[]" class="form-control"
+                                   placeholder="BIKE-001-S">
+                        </div>
+                        <div class="col-md-2 mb-2">
+                            <label class="form-label d-flex justify-content-between align-items-center">
+                                Stock
+                                <div class="form-check form-switch m-0">
+                                    <input class="form-check-input variant-stock-toggle" type="checkbox">
+                                </div>
+                            </label>
+                            <input type="hidden" name="variant_stock[]" 
+                                   class="form-control variant-stock-input"
+                                   value="0"
+                                   readonly>
+                        </div>
+                        <div class="col-md-2 mb-2">
+                            <label class="form-label">Discount Price</label>
+                            <input type="number" step="0.01" name="variant_discount_price[]"
+                                   class="form-control" placeholder="249.99">
+                        </div>
+                        <div class="col-md-4 mb-2">
+                            <label class="form-label">Image</label>
+                            <input type="hidden" name="variant_existing_image[]" value="">
+                            <input type="file" name="variant_image[]" class="form-control variant-image-input">
+                        </div>
+                        <div class="col-md-2 mb-2">
+                            <label class="form-label">Status</label>
+                            <select name="variant_status[]" class="form-control">
+                                <option value="active">Active</option>
+                                <option value="inactive">Inactive</option>
+                            </select>
+                        </div>
+                        <div class="col-md-4 mb-2">
+                            <label class="form-label">&nbsp;</label>
+                            <button type="button"
+                                    class="btn btn-danger btn-sm remove-variant form-control">
+                                <i class="bi bi-trash"></i> Remove Variant
+                            </button>
                         </div>
                     </div>
                 </div>
-
+            @endif
+        </div>
+    </div>
+</div>
                 {{-- SEO --}}
                 <div class="card mb-4">
                     <div class="card-header bg-white">
@@ -520,18 +552,45 @@
                             @enderror
                         </div>
 
-                        <div class="mb-3">
-                            <label class="form-label">Stock Quantity *</label>
-                            <input type="number"
-                                   class="form-control @error('stock_quantity') is-invalid @enderror"
-                                   id="stock_quantity"
-                                   name="stock_quantity"
-                                   value="{{ old('stock_quantity', $product->stock_quantity ?? 0) }}"
-                                   min="0">
-                            @error('stock_quantity')
-                                <div class="invalid-feedback">{{ $message }}</div>
-                            @enderror
-                        </div>
+            <div class="mb-3">
+    <label class="form-label d-flex justify-content-between align-items-center">
+        Stock Quantity *
+        <div class="form-check form-switch m-0">
+            <input
+                class="form-check-input"
+                type="checkbox"
+                id="stockToggle"
+                {{ old('stock_quantity', $product->stock_quantity ?? 0) == 999 ? 'checked' : '' }}
+            >
+        </div>
+    </label>
+
+    <input
+        type="hidden"
+        class="form-control @error('stock_quantity') is-invalid @enderror"
+        id="stock_quantity"
+        name="stock_quantity"
+        value="{{ old('stock_quantity', $product->stock_quantity ?? 0) }}"
+        readonly
+    >
+
+    @error('stock_quantity')
+        <div class="invalid-feedback">{{ $message }}</div>
+    @enderror
+</div>
+
+<script>
+    const toggle = document.getElementById('stockToggle');
+    const input  = document.getElementById('stock_quantity');
+
+    function syncStockValue() {
+        input.value = toggle.checked ? 999 : 0;
+    }
+
+    syncStockValue();
+    toggle.addEventListener('change', syncStockValue);
+</script>
+
 
                         <div class="mb-3">
                             <label class="form-label">SKU</label>
@@ -670,6 +729,9 @@
         </div>
     </form>
 </div>
+<script src="https://cdn.tiny.cloud/1/jfgbu38crkdjwxkyhy118dhqk8afn6maw96t7o92t4dhuyyt/tinymce/8/tinymce.min.js" referrerpolicy="origin" crossorigin="anonymous"></script>
+
+
 
 {{-- include your existing JS logic, just adapt selectors --}}
 <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
@@ -766,6 +828,140 @@
                 e.target.closest('.video-item').remove();
             }
         });
+
+
+
+
+
+         // Remove existing variant image
+    document.addEventListener('click', function(e) {
+        if (e.target.closest('.remove-variant-image')) {
+            const button = e.target.closest('.remove-variant-image');
+            const imageContainer = button.closest('.position-relative');
+            const hiddenInput = imageContainer.parentElement.querySelector('.variant-existing-image-input');
+            
+            if (confirm('Remove this image?')) {
+                imageContainer.remove();
+                if (hiddenInput) {
+                    hiddenInput.value = '';
+                }
+            }
+        }
+    });
+    
+    // Update the add variant functionality
+    document.getElementById('add-variant').addEventListener('click', function() {
+        const container = document.getElementById('variants-container');
+        const variantRow = document.createElement('div');
+        variantRow.className = 'variant-row mb-4 p-3 border rounded';
+        variantRow.innerHTML = `
+            <div class="row">
+                <div class="col-md-4 mb-2">
+                    <label class="form-label">Variant Name</label>
+                    <input type="text" name="variant_name[]" class="form-control" placeholder="Size S, Red, etc.">
+                </div>
+                <div class="col-md-4 mb-2">
+                    <label class="form-label">Price</label>
+                    <input type="number" step="0.01" name="variant_price[]" class="form-control" placeholder="299.99">
+                </div>
+                <div class="col-md-2 mb-2">
+                    <label class="form-label">SKU</label>
+                    <input type="text" name="variant_sku[]" class="form-control" placeholder="BIKE-001-S">
+                </div>
+                <div class="col-md-2 mb-2">
+                    <label class="form-label d-flex justify-content-between align-items-center">
+                        Stock
+                        <div class="form-check form-switch m-0">
+                            <input class="form-check-input variant-stock-toggle" type="checkbox">
+                        </div>
+                    </label>
+                    <input type="hidden" name="variant_stock[]" class="form-control variant-stock-input" value="0" readonly>
+                </div>
+                <div class="col-md-2 mb-2">
+                    <label class="form-label">Discount Price</label>
+                    <input type="number" step="0.01" name="variant_discount_price[]" class="form-control" placeholder="249.99">
+                </div>
+                <div class="col-md-4 mb-2">
+                    <label class="form-label">Image</label>
+                    <input type="hidden" name="variant_existing_image[]" value="">
+                    <input type="file" name="variant_image[]" class="form-control variant-image-input">
+                    <small class="text-muted">Upload variant image</small>
+                </div>
+                <div class="col-md-2 mb-2">
+                    <label class="form-label">Status</label>
+                    <select name="variant_status[]" class="form-control">
+                        <option value="active">Active</option>
+                        <option value="inactive">Inactive</option>
+                    </select>
+                </div>
+                <div class="col-md-4 mb-2">
+                    <label class="form-label">&nbsp;</label>
+                    <button type="button" class="btn btn-danger btn-sm remove-variant form-control">
+                        <i class="bi bi-trash"></i> Remove Variant
+                    </button>
+                </div>
+            </div>
+        `;
+        container.appendChild(variantRow);
+        
+        // Initialize stock toggle for new variant
+        const newRow = container.lastElementChild;
+        syncVariantStock(newRow);
+        newRow.querySelector('.variant-stock-toggle').addEventListener('change', () => syncVariantStock(newRow));
+    });
+    
+    // Variant stock toggle sync function
+    function syncVariantStock(row) {
+        const toggle = row.querySelector('.variant-stock-toggle');
+        const input = row.querySelector('.variant-stock-input');
+        if (!toggle || !input) return;
+        input.value = toggle.checked ? 999 : 0;
+    }
+    
+    // Initialize existing variants
+    document.querySelectorAll('.variant-row').forEach(row => {
+        syncVariantStock(row);
+        const toggle = row.querySelector('.variant-stock-toggle');
+        if (toggle) {
+            toggle.addEventListener('change', () => syncVariantStock(row));
+        }
+    });
+    
+    // Remove variant
+    document.addEventListener('click', function(e) {
+        if (e.target.closest('.remove-variant')) {
+            if (confirm('Remove this variant?')) {
+                e.target.closest('.variant-row').remove();
+            }
+        }
+    });
+    
+    // Preview new variant images
+    document.addEventListener('change', function(e) {
+        if (e.target.classList.contains('variant-image-input')) {
+            const file = e.target.files[0];
+            if (file && file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = function(event) {
+                    // Check if preview already exists
+                    let preview = e.target.parentElement.querySelector('.variant-image-preview');
+                    if (!preview) {
+                        preview = document.createElement('div');
+                        preview.className = 'variant-image-preview mt-2';
+                        e.target.parentElement.insertBefore(preview, e.target.nextSibling);
+                    }
+                    preview.innerHTML = `
+                        <div class="position-relative" style="width: 80px; height: 80px;">
+                            <img src="${event.target.result}" 
+                                 class="img-thumbnail" 
+                                 style="width:100%;height:100%;object-fit:cover;">
+                        </div>
+                    `;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+    });
     });
 </script>
 
@@ -832,52 +1028,7 @@
         }
     });
 
-    // Add Variant functionality
-    document.getElementById('add-variant').addEventListener('click', function() {
-        const container = document.getElementById('variants-container');
-        const variantRow = document.createElement('div');
-        variantRow.className = 'variant-row';
-        variantRow.innerHTML = `<div class="row">
-                                                <div class="col-md-4 mb-2">
-                                                    <label class="form-label">Variant Name</label>
-                                                    <input type="text" name="variant_name[]" class="form-control" placeholder="Size S, Red, etc.">
-                                                </div>
-                                                <div class="col-md-4 mb-2">
-                                                    <label class="form-label">Price</label>
-                                                    <input type="number" step="0.01" name="variant_price[]" class="form-control" placeholder="299.99">
-                                                </div>
-                                                <div class="col-md-2 mb-2">
-                                                    <label class="form-label">SKU</label>
-                                                    <input type="text" name="variant_sku[]" class="form-control" placeholder="BIKE-001-S">
-                                                </div>
-                                                <div class="col-md-2 mb-2">
-                                                    <label class="form-label">Stock</label>
-                                                    <input type="number" name="variant_stock[]" class="form-control" placeholder="10">
-                                                </div>
-                                                <div class="col-md-2 mb-2">
-                                                    <label class="form-label">Discount Price</label>
-                                                    <input type="number" step="0.01" name="variant_discount_price[]" class="form-control" placeholder="249.99">
-                                                </div>
-                                                <div class="col-md-4 mb-2">
-                                                    <label class="form-label">Image</label>
-                                                    <input type="file" name="variant_image[]" multiple class="form-control" >
-                                                </div>
-                                                <div class="col-md-2 mb-2">
-                                                    <label class="form-label">Status</label>
-                                                    <select name="variant_status[]" class="form-control">
-                                                        <option value="active">Active</option>
-                                                        <option value="inactive">Inactive</option>
-                                                    </select>
-                                                </div>
-                                                <div class="col-md-4 mb-2">
-                                                     <label class="form-label">&nbsp;</label>
-                                                    <button type="button" class="btn btn-danger btn-sm remove-variant form-control ">
-                                                        <i class="bi bi-trash"></i> Remove Variant
-                                                    </button>
-                                                </div>
-                                            </div>`;
-        container.appendChild(variantRow);
-    });
+   
 
     // Remove variant
     document.addEventListener('click', function(e) {
@@ -962,17 +1113,17 @@
 
     // Form validation
     document.getElementById('productForm').addEventListener('submit', function(e) {
-        const price = parseFloat(document.getElementById('price').value);
-        const discountPrice = parseFloat(document.getElementById('discount_price').value) || 0;
+        // const price = parseFloat(document.getElementById('price').value);
+        // const discountPrice = parseFloat(document.getElementById('discount_price').value) || 0;
 
-        if (discountPrice > 0 && discountPrice >= price) {
-            e.preventDefault();
-            alert('Sale price must be less than regular price');
-            return false;
-        }
+        // if (discountPrice > 0 && discountPrice >= price) {
+        //     e.preventDefault();
+        //     alert('Sale price must be less than regular price');
+        //     return false;
+        // }
 
-        const stockQty = parseInt(document.getElementById('stock_quantity').value);
-        const stockStatus = document.getElementById('stock_status').value;
+        // const stockQty = parseInt(document.getElementById('stock_quantity').value);
+        // const stockStatus = document.getElementById('stock_status').value;
 
         // if (stockQty === 0 && stockStatus === 'in-stock') {
         //     if (!confirm('Stock quantity is 0 but status is "In Stock". Continue anyway?')) {
@@ -1028,5 +1179,42 @@
             clearInterval(autoSaveInterval);
         }
     });
+
+
+    function syncVariantStock(row) {
+        const toggle = row.querySelector('.variant-stock-toggle');
+        const input  = row.querySelector('.variant-stock-input');
+        if (!toggle || !input) return;
+        input.value = toggle.checked ? 999 : 0;
+    }
+
+    document.querySelectorAll('.variant-row').forEach(row => {
+        syncVariantStock(row);
+        row.querySelector('.variant-stock-toggle')
+           .addEventListener('change', () => syncVariantStock(row));
+    });
+
+    // If you add variants dynamically later
+    document.addEventListener('change', function (e) {
+        if (e.target.classList.contains('variant-stock-toggle')) {
+            syncVariantStock(e.target.closest('.variant-row'));
+        }
+    });
+
+
+// Initialize TinyMCE
+tinymce.init({
+    selector: '.tinymce-editor',
+    height: 400,
+    menubar: false,
+    plugins: [
+        'advlist', 'autolink', 'lists', 'link', 'image', 'charmap', 'preview',
+        'anchor', 'searchreplace', 'visualblocks', 'code', 'fullscreen',
+        'insertdatetime', 'media', 'table', 'code', 'help', 'wordcount'
+    ],
+    toolbar: 'undo redo | blocks | bold italic forecolor | alignleft aligncenter alignright alignjustify | bullist numlist outdent indent | removeformat | help',
+    content_style: 'body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; font-size: 14px }'
+});
+
 </script>
 @endsection

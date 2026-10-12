@@ -2,8 +2,9 @@
 
 namespace App\Http\Controllers\Frontend;
 
-use App\Http\Controllers\Controller;
 use App\Models\Product;
+use Illuminate\Support\Str;
+use App\Http\Controllers\Controller;
 
 class ShopDetailController extends Controller
 {
@@ -28,16 +29,23 @@ class ShopDetailController extends Controller
             // 1) Resolve selected variant (by SKU in URL)
             $selectedVariant = null;
 
+
+
             if ($productVariant) {
                 $selectedVariant = $product->variants()
-                    ->where('sku', $productVariant)
                     ->where('status', 'active')
-                    ->first();
+                    ->get()
+                    ->first(function ($variant) use ($productVariant) {
+                        return Str::slug($variant->variant_name) === $productVariant;
+                    });
 
                 if (!$selectedVariant) {
-                    return redirect()->route('shop.product', ['productSlug' => $product->slug]);
+                    return redirect()->route('shop.product', [
+                        'productSlug' => $product->slug
+                    ]);
                 }
             }
+
 
             // 2) Compute wishlist flag using product_id + variant_id
             $isInWishlist = false;

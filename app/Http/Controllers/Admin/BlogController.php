@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Carbon\Carbon;
+use Illuminate\Support\Facades\File;
 
 class BlogController extends Controller
 {
@@ -325,12 +326,25 @@ class BlogController extends Controller
      */
     private function uploadImage($file): string
     {
-        $filename = uniqid() . '_' . time();
-        $filename .= '.' . $file->getClientOriginalExtension();
+        // $filename = uniqid() . '_' . time();
+        // $filename .= '.' . $file->getClientOriginalExtension();
 
-        $file->storeAs('blog', $filename, 'public');
+        // $file->storeAs('blog', $filename, 'public');
+
+        // return $filename;
+        
+        
+        $uploadPath = public_path('storage/blog');
+        
+        if (!File::exists($uploadPath)) {
+            File::makeDirectory($uploadPath, 0755, true);
+        }
+
+        $filename = uniqid() . '_' . time() . '.' . $file->getClientOriginalExtension();
+        $file->move($uploadPath, $filename);
 
         return $filename;
+        
     }
     // private function uploadImage($file, $prefix = 'blog')
     // {

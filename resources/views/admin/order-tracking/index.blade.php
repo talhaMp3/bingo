@@ -173,6 +173,28 @@
                                                         <i class="bi bi-trash"></i>
                                                     </button>
                                                 </form>
+                                                
+                                                      @php
+    $phone = preg_replace('/[^0-9]/', '', $tracking->contact); // keep digits only
+
+    $message = "Hello {$tracking->customer_name},\n\n"
+        . "Your order (Tracking ID: {$tracking->tracking_id}) is currently *{$tracking->status}*.\n\n"
+        . "Track here:\n"
+        . "https://www.bingocycles.com/order-tracking/{$tracking->tracking_id}\n\n"
+        . "Thank you for shopping with us.";
+
+    $whatsappUrl = "https://wa.me/{$phone}?text=" . urlencode($message);
+@endphp
+
+@if($tracking->contact)
+<a href="{{ $whatsappUrl }}"
+   class="btn btn-sm btn-outline-success"
+   target="_blank"
+   title="Send WhatsApp">
+    <i class="bi bi-whatsapp"></i>
+</a>
+@endif
+
                                                
                                             </div>
                                         </td>

@@ -9,24 +9,24 @@
 
     @php
         // Core defaults
-        $siteName           = config('app.name', 'Bingo Cycles');
-        $defaultTitle       = 'Bingo Cycles | Your Hub for Quality Bicycles, Gear, and Accessories';
+        $siteName = config('app.name', 'Bingo Cycles');
+        $defaultTitle = 'Bingo Cycles | Your Hub for Quality Bicycles, Gear, and Accessories';
         $defaultDescription = 'Bingo Cycles offers a wide range of bicycles, gear, and accessories for every type of cyclist.';
-        $defaultKeywords    = 'bicycles, bikes, cycling gear, bike accessories, mountain bikes, road bikes, Bingo Cycles';
-        $defaultImage       = asset('assets/images/logo.png');
-        $defaultUrl         = url()->current();
+        $defaultKeywords = 'bicycles, bikes, cycling gear, bike accessories, mountain bikes, road bikes, Bingo Cycles';
+        $defaultImage = asset('assets/images/logo.png');
+        $defaultUrl = url()->current();
 
         // Geo / store defaults (adjust if needed)
-        $geoLatitude  = '21.1245';
+        $geoLatitude = '21.1245';
         $geoLongitude = '73.1121';
         $storeAddress = [
-            'street'   => '1, Farhin Complex, Beside Farhat Complex, M.G Road',
+            'street' => '1, Farhin Complex, Beside Farhat Complex, M.G Road',
             'locality' => 'Bardoli',
-            'region'   => 'Gujarat',
-            'postal'   => '394601',
-            'country'  => 'IN',
+            'region' => 'Gujarat',
+            'postal' => '394601',
+            'country' => 'IN',
         ];
-        $storePhone   = '+918866286842';
+        $storePhone = '+918866286842';
 
         // Social links
         $socialLinks = [
@@ -37,72 +37,72 @@
         // Product list for schema (generic)
         $schemaProducts = [
             [
-                'name'        => 'Bicycles',
+                'name' => 'Bicycles',
                 'description' => 'Premium bicycles for all ages - road bikes, mountain bikes, hybrid bikes, and kids bikes',
             ],
             [
-                'name'        => 'Dirt Bikes',
+                'name' => 'Dirt Bikes',
                 'description' => 'High-performance dirt bikes built for off-road adventures and thrill-seekers',
             ],
             [
-                'name'        => 'ATVs & UTVs',
+                'name' => 'ATVs & UTVs',
                 'description' => 'Rugged all-terrain vehicles and utility vehicles for extreme adventures',
             ],
             [
-                'name'        => 'Ride-On Toys',
+                'name' => 'Ride-On Toys',
                 'description' => 'Safe and exciting ride-on toys for kids and teens',
             ],
         ];
 
         // Resolved values (overridable from views)
-        $pageTitle       = trim($__env->yieldContent('meta_title', $defaultTitle));
+        $pageTitle = trim($__env->yieldContent('meta_title', $defaultTitle));
         $pageDescription = trim($__env->yieldContent('meta_description', $defaultDescription));
-        $pageKeywords    = trim($__env->yieldContent('meta_keywords', $defaultKeywords));
-        $pageImage       = $__env->yieldContent('meta_image', $defaultImage);
-        $pageUrl         = $__env->yieldContent('meta_url', $defaultUrl);
-        $pageAuthor      = $__env->yieldContent('meta_author', $siteName);
+        $pageKeywords = trim($__env->yieldContent('meta_keywords', $defaultKeywords));
+        $pageImage = $__env->yieldContent('meta_image', $defaultImage);
+        $pageUrl = $__env->yieldContent('meta_url', $defaultUrl);
+        $pageAuthor = $__env->yieldContent('meta_author', $siteName);
 
         // Base Store + ItemList schema
         $schema = [
             '@context' => 'https://schema.org',
-            '@graph'   => [
+            '@graph' => [
                 [
-                    '@type'        => 'Store',
-                    'name'         => $siteName,
-                    'image'        => $pageImage,
-                    'description'  => $pageDescription,
-                    'address'      => [
-                        '@type'           => 'PostalAddress',
-                        'streetAddress'   => $storeAddress['street'],
+                    '@type' => 'Store',
+                    'name' => $siteName,
+                    'image' => $pageImage,
+                    'description' => $pageDescription,
+                    'address' => [
+                        '@type' => 'PostalAddress',
+                        'streetAddress' => $storeAddress['street'],
                         'addressLocality' => $storeAddress['locality'],
-                        'addressRegion'   => $storeAddress['region'],
-                        'postalCode'      => $storeAddress['postal'],
-                        'addressCountry'  => $storeAddress['country'],
+                        'addressRegion' => $storeAddress['region'],
+                        'postalCode' => $storeAddress['postal'],
+                        'addressCountry' => $storeAddress['country'],
                     ],
-                    'geo'          => [
-                        '@type'     => 'GeoCoordinates',
-                        'latitude'  => $geoLatitude,
+                    'geo' => [
+                        '@type' => 'GeoCoordinates',
+                        'latitude' => $geoLatitude,
                         'longitude' => $geoLongitude,
                     ],
-                    'telephone'   => $storePhone,
-                    'priceRange'  => '$$',
+                    'telephone' => $storePhone,
+                    'priceRange' => '$$',
                     'openingHoursSpecification' => [
-                        '@type'    => 'OpeningHoursSpecification',
-                        'dayOfWeek'=> ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'],
-                        'opens'    => '09:00',
-                        'closes'   => '20:00',
+                        '@type' => 'OpeningHoursSpecification',
+                        'dayOfWeek' => ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'],
+                        'opens' => '09:00',
+                        'closes' => '20:00',
                     ],
-                    'url'    => $pageUrl,
+                    'url' => $pageUrl,
                     'sameAs' => $socialLinks,
                 ],
                 [
-                    '@type'           => 'ItemList',
+                    '@type' => 'ItemList',
                     'itemListElement' => collect($schemaProducts)->map(function ($product, $index) {
                         return [
-                            '@type'      => 'Product',
-                            'position'   => $index + 1,
-                            'name'       => $product['name'],
-                            'description'=> $product['description'],
+                            '@type' => 'Product',
+                            'position' => $index + 1,
+                            'name' => $product['name'],
+                            'description' => $product['description'],
                         ];
                     })->values()->all(),
                 ],
@@ -117,7 +117,7 @@
     <meta name="keywords" content="{{ $pageKeywords }}">
     <meta name="author" content="{{ $pageAuthor }}">
     <meta name="robots"
-          content="@yield('meta_robots', 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1')">
+        content="@yield('meta_robots', 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1')">
 
     {{-- Canonical --}}
     <link rel="canonical" href="{{ $pageUrl }}">
@@ -177,29 +177,29 @@
         @yield('structured_data')
     @else
         <script type="application/ld+json">
-            {!! json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
-        </script>
+                {!! json_encode($schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+            </script>
     @endif
 
     {{-- Breadcrumb JSON-LD (if controller passes $breadcrumbs) --}}
- @if(!empty($breadcrumbs) && is_iterable($breadcrumbs))
-<script type="application/ld+json">
-{
-    "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    "itemListElement": [
-        @foreach($breadcrumbs as $index => $breadcrumb)
+    @if(!empty($breadcrumbs) && is_iterable($breadcrumbs))
+            <script type="application/ld+json">
         {
-            "@type": "ListItem",
-            "position": {{ $index + 1 }},
-            "name": {!! json_encode($breadcrumb['name'] ?? '') !!},
-            "item": {!! json_encode($breadcrumb['url'] ?? url()->current()) !!}
-        }@if(!$loop->last),@endif
-        @endforeach
-    ]
-}
-</script>
-@endif
+            "@context": "https://schema.org",
+            "@type": "BreadcrumbList",
+            "itemListElement": [
+                @foreach($breadcrumbs as $index => $breadcrumb)
+                    {
+                        "@type": "ListItem",
+                        "position": {{ $index + 1 }},
+                        "name": {!! json_encode($breadcrumb['name'] ?? '') !!},
+                        "item": {!! json_encode($breadcrumb['url'] ?? url()->current()) !!}
+                    }@if(!$loop->last),@endif
+                @endforeach
+            ]
+        }
+        </script>
+    @endif
 
 
     {{-- Page can inject extra head stuff --}}
@@ -208,9 +208,10 @@
     <link rel="shortcut icon" href="{{ asset('assets/images/favicon.png') }}" type="image/x-icon">
     <script defer src="{{ asset('assets/js/main.js') }}"></script>
     <link href="{{ asset('assets/css/style.css') }}" rel="stylesheet">
+    <link href="{{ asset('assets/css/responsive-nav-breadcrumb.css') }}?v={{ filemtime(public_path('assets/css/responsive-nav-breadcrumb.css')) }}" rel="stylesheet">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/bootstrap/5.3.8/js/bootstrap.min.js"></script>
     <script src="https://accounts.google.com/gsi/client" async defer></script>
-     <style>
+    <style>
         .wh-btn {
             position: fixed;
             right: 18px;
@@ -264,7 +265,7 @@
 
         /* Optional: hide on very small screens (uncomment if needed) */
         /* @media (max-width: 380px){ .wh-btn{ right: 12px; bottom: 12px; width: 52px; height: 52px; } } */
-   
+
         /* Search Suggestions Styles */
         .search-suggestions {
             border: 1px solid #e0e0e0;
@@ -438,6 +439,16 @@
                 right: -100%;
             }
         }
+
+        .is-invalid {
+            border-color: #dc3545 !important;
+        }
+
+        .invalid-feedback {
+            color: #dc3545;
+            font-size: 0.875rem;
+            margin-top: 0.25rem;
+        }
     </style>
     </style>
 </head>
@@ -501,14 +512,15 @@
                             <a href="#" class="d-flex align-items-center gap-2 text-n0 hover-text-secondary2">
                                 <span class="text-base"><i class="ph ph-map-pin"></i></span>
                                 <span class="text-sm text-nowrap">
-                                    1, Farhin Complex, Beside Farhat Complex, M.G Road Bardoli 394601 Gujarat
+                                    1,Farhin Complex,Beside Farhat Complex,M.G Road ,
+                                    Bardoli,Dist:Surat.(Gujarat)-394601.
                                 </span>
                             </a>
-                            <a href="tel:+1234567890"
+                            <a href="tel:+91 8866286842"
                                 class="d-flex align-items-center gap-2 text-n0 hover-text-secondary2">
                                 <span class="text-base"><i class="ph ph-phone-call"></i></span>
                                 <span class="text-sm text-nowrap">
-                                   +91 8866286842
+                                    +91 8866286842
                                 </span>
                             </a>
                         </div>
@@ -516,13 +528,14 @@
                             <div class="d-flex align-items-center gap-2">
                                 <span class="text-sm text-nowrap fw-medium text-n0">Follow Us:</span>
                                 <ul class="d-flex align-items-center gap-4">
-                                    <li><a href="#" class="text-n0 text-xl hover-text-secondary2"><i
+                                    <li><a href="https://www.facebook.com/share/1RNofEMz22/"
+                                            class="text-n0 text-xl hover-text-secondary2"><i
                                                 class="ph ph-facebook-logo"></i></a></li>
-                                    <li><a href="#" class="text-n0 text-xl hover-text-secondary2"><i
-                                                class="ph ph-x-logo"></i></a></li>
-                                    <li><a href="#" class="text-n0 text-xl hover-text-secondary2"><i
-                                                class="ph ph-dribbble-logo"></i></a></li>
-                                    <li><a href="#" class="text-n0 text-xl hover-text-secondary2"><i
+                                    <li><a href="https://youtube.com/@bingocycles?si=fyEAo3_g2PC526Wy"
+                                            class="text-n0 text-xl hover-text-secondary2"><i
+                                                class="ph ph-youtube-logo"></i></a></li>
+                                    <li><a href="https://www.instagram.com/bingocycles?igsh=MTRmM3F6dDd3bTJwZg=="
+                                            class="text-n0 text-xl hover-text-secondary2"><i
                                                 class="ph ph-instagram-logo"></i></a></li>
                                 </ul>
                             </div>
@@ -539,12 +552,10 @@
                     <div
                         class="d-flex align-items-center justify-content-between gap-4xl-10 gap-3xl-8 gap-xxl-6 gap-4 px-lg-0 px-sm-4 py-lg-5 py-3">
                         <div class="logo">
-                            <a href="{{route('home')}}">
-                                <img class="w-100 d-block d-sm-none" src="{{asset('assets/images/favicon.png')}}"
-                                    alt="logo">
-                                <img class="w-100 d-none d-sm-block" src="{{asset('assets/images/logo.png')}}" 
-                                style="width: 90px !important;"
-                                    alt="logo">
+                            <a href="{{route('home')}}" class="d-inline-flex align-items-center">
+                                <img src="{{asset('assets/images/logo.png')}}"
+                                    class="header-site-logo"
+                                    style="width: 82px; height: auto;" alt="{{ $siteName }}">
                             </a>
                         </div>
                         <nav class="navbar-area">
@@ -559,75 +570,79 @@
                             <ul class="nav-menu-items d-lg-flex d-grid align-items-lg-center gap-lg-0 gap-lg-4 gap-1">
 
                                 <li class="menu-link">
-                                    <a href="{{route('home')}}" class="slide-vertical  {{ request()->routeIs('home') ? 'active' : '' }}" data-splitting>Home</a>
+                                    <a href="{{route('home')}}"
+                                        class="slide-vertical  {{ request()->routeIs('home') ? 'active' : '' }}"
+                                        data-splitting>Home</a>
                                 </li>
 
                                 <li class="menu-link">
-                                    <a href="{{route('about')}}" class="slide-vertical {{ request()->routeIs('about') ? 'active' : '' }}" data-splitting>About Us</a>
+                                    <a href="{{route('about')}}"
+                                        class="slide-vertical {{ request()->routeIs('about') ? 'active' : '' }}"
+                                        data-splitting>About Us</a>
                                 </li>
 
                                 <!-- Dynamic Shop Menu -->
-                                <li class="menu-item">
+                                <li class="menu-item ">
                                     <button class="slide-vertical" data-splitting>Shop
                                         <span class="menu-icon"><i class="ph-fill ph-caret-down"></i></span>
                                     </button>
-                                    <div class="mega-menu">
+                                    <div class="mega-menu active">
                                         <div
                                             class="row gx-4xl-20 gx-3xl-10 gx-xxl-8 gx-lg-8 gy-lg-0 g-6 justify-content-between">
                                             <div class="col-12">
                                                 <div class="row g-6 row-cols-lg-5 gy-lg-0 gy-2 justify-content-between">
 
                                                     @foreach($categories as $category)
-                                                    <div class="col-lg-auto col-12">
-                                                        <div class="mega-menu-item d-grid gap-lg-6">
-                                                            <div class="menu-title-wrapper d-between">
-                                                                <div>
-                                                                    @if($category->image)
-                                                                    {{-- <div
-                                                                        class="menu-item-thumb icon-48px radius-unset d-none d-lg-block mb-3 overflow-hidden">
-                                                                        <img class="w-100"
-                                                                            src="{{ asset('storage/categories/' . $category->image) }}"
-                                                                            alt="{{ $category->name }}">
-                                                                    </div> --}}
-                                                                    @endif
-                                                                    <span class="menu-title text-h5 text-uppercase">{{
-                                                                        $category->name ?? '' }}</span>
-                                                                    <span
-                                                                        class="hr-line-40px radius-4 bg-secondary2 d-lg-block d-none h-2"></span>
-                                                                </div>
-                                                                <span class="menu-icon d-lg-none"><i
-                                                                        class="ph-fill ph-caret-down"></i></span>
-                                                            </div>
+                                                                                                    <div class="col-lg-auto col-12">
+                                                                                                        <div class="mega-menu-item d-grid gap-lg-6">
+                                                                                                            <div class="menu-title-wrapper d-between">
+                                                                                                                <div>
+                                                                                                                    @if($category->image)
+                                                                                                                        {{-- <div
+                                                                                                                            class="menu-item-thumb icon-48px radius-unset d-none d-lg-block mb-3 overflow-hidden">
+                                                                                                                            <img class="w-100"
+                                                                                                                                src="{{ asset('storage/categories/' . $category->image) }}"
+                                                                                                                                alt="{{ $category->name }}">
+                                                                                                                        </div> --}}
+                                                                                                                    @endif
+                                                                                                                    <span class="menu-title text-h5 text-uppercase">{{
+                                                        $category->name ?? '' }}</span>
+                                                                                                                    <span
+                                                                                                                        class="hr-line-40px radius-4 bg-secondary2 d-lg-block d-none h-2"></span>
+                                                                                                                </div>
+                                                                                                                <span class="menu-icon d-lg-none"><i
+                                                                                                                        class="ph-fill ph-caret-down"></i></span>
+                                                                                                            </div>
 
-                                                            @if($category->children->count() > 0)
-                                                            <ul class="mega-sub-menu">
-                                                                <!-- Parent Category Link -->
-                                                                <li class="mega-menu-link">
-                                                                    <a
-                                                                        href="{{ route('shop.category', $category->slug) }}">All
-                                                                        {{ $category->name }}</a>
-                                                                </li>
+                                                                                                            @if($category->children->count() > 0)
+                                                                                                                <ul class="mega-sub-menu">
+                                                                                                                    <!-- Parent Category Link -->
+                                                                                                                    <li class="mega-menu-link">
+                                                                                                                        <a
+                                                                                                                            href="{{ route('shop.category', $category->slug) }}">All
+                                                                                                                            {{ $category->name }}</a>
+                                                                                                                    </li>
 
-                                                                <!-- Child Categories -->
-                                                                @foreach($category->children as $child)
-                                                                <li class="mega-menu-link">
-                                                                    <a
-                                                                        href="{{ route('shop.category', $child->slug) }}">{{
-                                                                        $child->name }}</a>
-                                                                </li>
-                                                                @endforeach
-                                                            </ul>
-                                                            @else
-                                                            <ul class="mega-sub-menu">
-                                                                <li class="mega-menu-link">
-                                                                    <a
-                                                                        href="{{ route('shop.category', $category->slug) }}">View
-                                                                        All</a>
-                                                                </li>
-                                                            </ul>
-                                                            @endif
-                                                        </div>
-                                                    </div>
+                                                                                                                    <!-- Child Categories -->
+                                                                                                                    @foreach($category->children as $child)
+                                                                                                                                                                        <li class="mega-menu-link">
+                                                                                                                                                                            <a
+                                                                                                                                                                                href="{{ route('shop.category', $child->slug) }}">{{
+                                                                                                                        $child->name }}</a>
+                                                                                                                                                                        </li>
+                                                                                                                    @endforeach
+                                                                                                                </ul>
+                                                                                                            @else
+                                                                                                                <ul class="mega-sub-menu">
+                                                                                                                    <li class="mega-menu-link">
+                                                                                                                        <a
+                                                                                                                            href="{{ route('shop.category', $category->slug) }}">View
+                                                                                                                            All</a>
+                                                                                                                    </li>
+                                                                                                                </ul>
+                                                                                                            @endif
+                                                                                                        </div>
+                                                                                                    </div>
                                                     @endforeach
 
                                                 </div>
@@ -637,10 +652,14 @@
                                 </li>
 
                                 <li class="menu-link">
-                                    <a href="{{route('contact')}}" class="slide-vertical {{ request()->routeIs('contact') ? 'active' : '' }}" data-splitting>Contact</a>
+                                    <a href="{{route('contact')}}"
+                                        class="slide-vertical {{ request()->routeIs('contact') ? 'active' : '' }}"
+                                        data-splitting>Contact</a>
                                 </li>
                                 <li class="menu-link">
-                                    <a href="{{route('blog.index')}}" class="slide-vertical {{ request()->routeIs('blog.*') ? 'active' : '' }}" data-splitting>Blogs</a>
+                                    <a href="{{route('blog.index')}}"
+                                        class="slide-vertical {{ request()->routeIs('blog.*') ? 'active' : '' }}"
+                                        data-splitting>Blogs</a>
                                 </li>
                             </ul>
                         </nav>
@@ -667,19 +686,19 @@
                             </button>
 
                             @auth('customer')
-                            <a href="{{ route('customer.dashboard') }}"
-                                class="user-btn icon-36px text-n100 hover-text-secondary2">
-                                <span class="text-2xl">
-                                    <i class="ph ph-user"></i>
-                                </span>
-                            </a>
+                                <a href="{{ route('customer.dashboard') }}"
+                                    class="user-btn icon-36px text-n100 hover-text-secondary2">
+                                    <span class="text-2xl">
+                                        <i class="ph ph-user"></i>
+                                    </span>
+                                </a>
                             @else
-                            <a href="{{ route('customer.login') }}"
-                                class="user-btn icon-36px text-n100 hover-text-secondary2">
-                                <span class="text-2xl">
-                                    <i class="ph ph-user"></i>
-                                </span>
-                            </a>
+                                <a href="{{ route('customer.login') }}"
+                                    class="user-btn icon-36px text-n100 hover-text-secondary2">
+                                    <span class="text-2xl">
+                                        <i class="ph ph-user"></i>
+                                    </span>
+                                </a>
                             @endauth
 
                             <!-- user profile -->
@@ -693,19 +712,19 @@
                                     <i class="ph ph-heart"></i>
                                 </span>
                             </a>
-                            
+
                             <!-- cart btn -->
                             <button class="cart-btn icon-36px position-relative text-n100 hover-text-secondary2">
                                 <span
-                                class="badge radius-pill text-n0 text-sm fw-medium bg-secondary2 position-absolute top-50 start-100 translate-middle z-1 mt-n3 cart-count">0</span>
+                                    class="badge radius-pill text-n0 text-sm fw-medium bg-secondary2 position-absolute top-50 start-100 translate-middle z-1 mt-n3 cart-count">0</span>
                                 <span class="text-2xl">
                                     <i class="ph ph-shopping-cart"></i>
                                 </span>
                             </button>
-                            
+
                             <a href="{{route('track-order.process')}}"
                                 class="wishlist-btn icon-36px position-relative text-n100 hover-text-secondary2">
-                                 <span class="text-2xl">
+                                <span class="text-2xl">
                                     <i class="ph ph-map-pin-line"></i>
                                 </span>
                             </a>
@@ -792,7 +811,7 @@
     </div>
     @yield('content')
 
-  
+
     <section class="footer-section px-xl-20 px-lg-10 px-sm-7 bg-n100">
         <div class="container-fluid">
             <div class="row g-lg-0 g-6 justify-content-lg-between">
@@ -805,21 +824,19 @@
                                         <img src="{{ asset('assets/images/logo-white.png')}}" alt="logo">
                                     </div>
                                     <p class="text-n0 text-base fw-normal ch-40">
-                                        Bingo Cycles offers a wide range of bicycles, gear, and accessories for every type of cyclist.
+                                        Bingo Cycles offers a wide range of bicycles, gear, and accessories for every
+                                        type of cyclist.
                                     </p>
                                 </div>
 
                                 <ul class="d-flex align-items-center gap-2 mb-lg-10 mb-md-8 mb-6">
-                                    <li><a href="#"
+                                    <li><a href="https://www.facebook.com/share/1RNofEMz22/"
                                             class="icon-40px text-xl text-n0 bg-n2-8 box-style box-secondary2"><i
                                                 class="ph-fill ph-facebook-logo"></i></a></li>
-                                    <li><a href="#"
-                                            class="icon-40px text-xl text-n0 bg-n2-8 box-style box-secondary2"><i
-                                                class="ph-fill ph-twitter-logo"></i></a></li>
-                                    <li><a href="#"
+                                    <li><a href="https://www.instagram.com/bingocycles?igsh=MTRmM3F6dDd3bTJwZg=="
                                             class="icon-40px text-xl text-n0 bg-n2-8 box-style box-secondary2"><i
                                                 class="ph-fill ph-instagram-logo"></i></a></li>
-                                    <li><a href="#"
+                                    <li><a href="https://youtube.com/@bingocycles?si=fyEAo3_g2PC526Wy"
                                             class="icon-40px text-xl text-n0 bg-n2-8 box-style box-secondary2"><i
                                                 class="ph-fill ph-youtube-logo"></i></a></li>
                                 </ul>
@@ -845,17 +862,17 @@
                                             class="text-n0 text-base fw-normal hover-text-secondary2">Shop</a>
                                     </li>
                                     <li><a href="{{route('blog.index')}}"
-                                            class="text-n0 text-base fw-normal hover-text-secondary2">blogs</a></li>
+                                            class="text-n0 text-base fw-normal hover-text-secondary2">Blogs</a></li>
                                 </ul>
                             </div>
                             <div class="col-lg-3 col-auto">
                                 <h4 class="text-animation-word text-n0 mb-lg-6 mb-4">Categories</h4>
                                 <ul class="d-grid gap-lg-4 gap-2">
                                     @foreach($categories as $category)
-                                    <li><a href="{{ route('shop.category', $category->slug) }}"
-                                            class="text-n0 text-base fw-normal hover-text-secondary2">{{ $category->name }}</a>
-                                    </li>
-                                   @endforeach
+                                        <li><a href="{{ route('shop.category', $category->slug) }}"
+                                                class="text-n0 text-base fw-normal hover-text-secondary2">{{ $category->name }}</a>
+                                        </li>
+                                    @endforeach
                                 </ul>
                             </div>
                         </div>
@@ -864,11 +881,9 @@
                 <div class="col-xxl-4">
                     <div class="footer-map">
                         <iframe
-                        src="https://www.google.com/maps/embed?pb=!4v1761550937215!6m8!1m7!1sUXUTbfhNksKz87h83izk-w!2m2!1d21.12110491388938!2d73.106355900404!3f80.15025622063149!4f3.6380825108666386!5f1.1924812503605782"
-                        style="border: 0"
-                        allowfullscreen=""
-                        loading="lazy"
-                        referrerpolicy="no-referrer-when-downgrade"></iframe>
+                            src="https://www.google.com/maps/embed?pb=!4v1767675660227!6m8!1m7!1sUXUTbfhNksKz87h83izk-w!2m2!1d21.12110491388938!2d73.106355900404!3f79.82931247816765!4f-3.816192776992267!5f0.7820865974627469"
+                            style="border: 0" allowfullscreen="" loading="lazy"
+                            referrerpolicy="no-referrer-when-downgrade"></iframe>
                     </div>
                 </div>
             </div>
@@ -876,11 +891,11 @@
                 <p class="text-n0 text-base fw-normal">Copyright © <span class="currentYear"></span> <a
                         href="{{route('home')}}" class="text-secondary2">Bingo Cycles</a>. All
                     Rights Reserved</p>
-              
+
             </div>
         </div>
     </section>
-   
+
 
     <div class="modal fade show" id="customerLoginModal" tabindex="-1" aria-labelledby="loginModalLabel"
         data-bs-backdrop="static" data-bs-keyboard="false" aria-modal="true" role="dialog">
@@ -901,9 +916,10 @@
                 <div class="modal-body px-4 pb-4 row">
 
                     <!-- Normal Login Form -->
-                    <form method="POST" id="ajaxLoginForm" class="col-12 d-grid gap-lg-6 gap-4 mb-lg-3 mb-md-3 mb-6">
+                    <form method="POST" id="ajaxLoginForm" action="{{ route('customer.ajax.login') }}"
+                        class="col-12 d-grid gap-lg-6 gap-4 mb-lg-3 mb-md-3 mb-6">
                         <input type="hidden" name="action" value="ajax_login">
-                        <input type="hidden" name="redirect_to" value="/bingo_og/index.php">
+                        <input type="hidden" name="redirect_to" value="{{url()->current()}}">
 
                         <!-- Email -->
                         <div class="d-grid gap-lg-4 gap-2">
@@ -971,13 +987,29 @@
             </div>
         </div>
     </div>
-<a id="wh-btn"
-    href="https://wa.me/918866286842?text=I%20need%20some%20help."
-    class="wh-btn"
-    aria-label="Chat on WhatsApp"
-    target="_blank" rel="noopener">
-    <img src="https://cdn-icons-png.freepik.com/512/15707/15707820.png?ga=GA1.1.552246419.1754268672" width="35">
-</a>
+
+    {{-- <a id="wh-btn" href="https://wa.me/918866286842?text=I%20need%20some%20help." class="wh-btn"
+        aria-label="Chat on WhatsApp" target="_blank" rel="noopener">
+        <img src="https://cdn-icons-png.freepik.com/512/15707/15707820.png?ga=GA1.1.552246419.1754268672" width="35">
+    </a> --}}
+
+    <a id="wh-btn" href="#" class="wh-btn" aria-label="Chat on WhatsApp" target="_blank" rel="noopener">
+        <img src="https://cdn-icons-png.freepik.com/512/15707/15707820.png" width="35">
+    </a>
+
+    <script>
+        (function () {
+            const btn = document.getElementById('wh-btn');
+            if (!btn) return;
+
+            const phone = '+918866286842';
+            const currentUrl = window.location.href;
+
+            const message = `I need help with this product: ${currentUrl}`;
+
+            btn.href = `https://wa.me/${phone}?text=${encodeURIComponent(message)}`;
+        })();
+    </script>
 
 
     <!-- main end -->
@@ -1022,7 +1054,7 @@
 
     <script>
         $(function () {
-            const loggedIn = @json(auth('customer') -> check());
+            const loggedIn = @json(auth('customer')->check());
             const addUrl = "{{ route('customer.cart.add') }}";
             const addUrlWishlist = "{{ route('customer.wishlist.add') }}";
             const loginUrl = "{{ route('customer.login') }}";
@@ -1039,7 +1071,7 @@
                 }, 3000);
             }
 
-           
+
             $(document).ready(function () {
                 getWishlistCount();
                 const token = $('meta[name="csrf-token"]').attr('content');
@@ -1540,167 +1572,400 @@
             });
         });
     </script>
-       <script>
+    <script>
         $(document).ready(function () {
 
-    // Open Share Popup
-    $('.share-btn').on('click', function () {
-        $('.share-option').addClass('active');
-    });
+            // Open Share Popup
+            $('.share-btn').on('click', function () {
+                $('.share-option').addClass('active');
+            });
 
-    // Open Ask Question Popup
-    $('.aks-question-btn').on('click', function () {
-        $('.aks-question').addClass('active');
-    });
+            // Open Ask Question Popup
+            $('.aks-question-btn').on('click', function () {
+                $('.aks-question').addClass('active');
+            });
 
-    // Close Popup (X button)
-    $('.popup-close-btn').on('click', function () {
-        $(this).closest('.popup-wrapper').removeClass('active');
-    });
+            // Close Popup (X button)
+            $('.popup-close-btn').on('click', function () {
+                $(this).closest('.popup-wrapper').removeClass('active');
+            });
 
-    // Close when clicking overlay
-    $('.popup-overlay').on('click', function () {
-        $(this).closest('.popup-wrapper').removeClass('active');
-    });
+            // Close when clicking overlay
+            $('.popup-overlay').on('click', function () {
+                $(this).closest('.popup-wrapper').removeClass('active');
+            });
 
-});
+        });
     </script>
     <script>
-    $(document).ready(function() {
-        // CSRF Token Setup
-        $.ajaxSetup({
-            headers: {
-                'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+        $(document).ready(function () {
+            // CSRF Token Setup
+            $.ajaxSetup({
+                headers: {
+                    'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                }
+            });
+
+            // Form Submission
+            $('#contactForm').on('submit', function (e) {
+                e.preventDefault();
+
+                // Clear previous errors
+                $('.error').removeClass('error');
+                $('.error-message').remove();
+                $('#contactAlert').hide();
+
+                // Validate terms checkbox
+                // if (!$('#terms').is(':checked')) {
+                //     showAlert('Please agree to the Terms & Conditions', 'danger');
+                //     return;
+                // }
+
+                // Get form data
+                let formData = {
+                    name: $('#name').val().trim(),
+                    email: $('#email').val().trim(),
+                    phone: $('#phone').val().trim(),
+                    message: $('#message').val().trim()
+                };
+
+                // Disable submit button and show loader
+                $('#submitBtn').prop('disabled', true);
+                $('#btnText').hide();
+                $('#btnLoader').show();
+
+                // Submit via AJAX
+                $.ajax({
+                    url: "{{ route('contact.store') }}",
+                    method: "POST",
+                    data: formData,
+                    success: function (response) {
+                        if (response.success) {
+                            // Show success message
+                            showAlert(response.message, 'success');
+
+                            // Reset form
+                            $('#contactForm')[0].reset();
+                            $('#terms').prop('checked', false);
+
+                            // Scroll to alert
+                            $('html, body').animate({
+                                scrollTop: $('#contactAlert').offset().top - 100
+                            }, 500);
+                        }
+                    },
+                    error: function (xhr) {
+                        if (xhr.status === 422) {
+                            // Validation errors
+                            let errors = xhr.responseJSON.errors;
+
+                            $.each(errors, function (field, messages) {
+                                let $input = $('[name="' + field + '"]').closest('.border-n100-1');
+                                $input.addClass('error');
+                                $input.after('<span class="error-message">' + messages[0] + '</span>');
+                            });
+
+                            showAlert('Please fix the errors in the form', 'danger');
+                        } else {
+                            // Server error
+                            showAlert('Something went wrong. Please try again later.', 'danger');
+                        }
+                    },
+                    complete: function () {
+                        // Re-enable submit button and hide loader
+                        $('#submitBtn').prop('disabled', false);
+                        $('#btnText').show();
+                        $('#btnLoader').hide();
+                    }
+                });
+            });
+
+            // Show alert function
+            function showAlert(message, type) {
+                let alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
+                let icon = type === 'success' ? '<i class="ph ph-check-circle"></i>' : '<i class="ph ph-warning-circle"></i>';
+
+                $('#contactAlert')
+                    .removeClass('alert-success alert-danger')
+                    .addClass('alert alert-dismissible ' + alertClass)
+                    .html(
+                        icon + ' <strong>' + message + '</strong>' +
+                        '<button type="button" class="btn-close" onclick="$(\'#contactAlert\').fadeOut()">×</button>'
+                    )
+                    .fadeIn();
+
+                // Auto hide success message after 5 seconds
+                if (type === 'success') {
+                    setTimeout(function () {
+                        $('#contactAlert').fadeOut();
+                    }, 5000);
+                }
             }
+
+            // Remove error styling on input
+            $('input, textarea').on('input', function () {
+                $(this).closest('.border-n100-1').removeClass('error');
+                $(this).closest('.border-n100-1').next('.error-message').remove();
+            });
         });
+    </script>
+    @if(session('success'))
+        <script>
+            Swal.fire({
+                icon: 'success',
+                title: 'Success',
+                text: '{{ session('success') }}',
+                timer: 2000,
+                showConfirmButton: false
+            })
+        </script>
+    @endif
 
-        // Form Submission
-        $('#contactForm').on('submit', function(e) {
-            e.preventDefault();
+    @if(session('error'))
+        <script>
+            Swal.fire({
+                icon: 'error',
+                title: 'Error',
+                text: '{{ session('error') }}',
+                timer: 2000,
+                showConfirmButton: false
+            })
+        </script>
+    @endif
 
-            // Clear previous errors
-            $('.error').removeClass('error');
-            $('.error-message').remove();
-            $('#contactAlert').hide();
+    <script>
+        $(document).ready(function () {
+            // Password toggle functionality
+            $('.password-toggle').on('click', function () {
+                const passwordInput = $(this).siblings('input[type="password"], input[type="text"]');
+                const icon = $(this).find('i');
 
-            // Validate terms checkbox
-            // if (!$('#terms').is(':checked')) {
-            //     showAlert('Please agree to the Terms & Conditions', 'danger');
-            //     return;
-            // }
+                if (passwordInput.attr('type') === 'password') {
+                    passwordInput.attr('type', 'text');
+                    icon.removeClass('ph-eye-slash').addClass('ph-eye');
+                } else {
+                    passwordInput.attr('type', 'password');
+                    icon.removeClass('ph-eye').addClass('ph-eye-slash');
+                }
+            });
 
-            // Get form data
-            let formData = {
-                name: $('#name').val().trim(),
-                email: $('#email').val().trim(),
-                phone: $('#phone').val().trim(),
-                message: $('#message').val().trim()
-            };
+            // AJAX Login Form Submission
+            $('#ajaxLoginForm').on('submit', function (e) {
+                e.preventDefault();
 
-            // Disable submit button and show loader
-            $('#submitBtn').prop('disabled', true);
-            $('#btnText').hide();
-            $('#btnLoader').show();
+                const form = $(this);
+                const submitBtn = form.find('button[type="submit"]');
+                const originalBtnText = submitBtn.html();
 
-            // Submit via AJAX
-            $.ajax({
-                url: "{{ route('contact.store') }}",
-                method: "POST",
-                data: formData,
-                success: function(response) {
-                    if (response.success) {
-                        // Show success message
-                        showAlert(response.message, 'success');
+                // Clear previous errors
+                $('.is-invalid').removeClass('is-invalid');
+                $('.invalid-feedback').remove();
 
-                        // Reset form
-                        $('#contactForm')[0].reset();
-                        $('#terms').prop('checked', false);
+                // Disable submit button and show loading
+                submitBtn.prop('disabled', true)
+                    .html('<span class="spinner-border spinner-border-sm me-2"></span>Logging in...');
 
-                        // Scroll to alert
-                        $('html, body').animate({
-                            scrollTop: $('#contactAlert').offset().top - 100
-                        }, 500);
+                $.ajax({
+                    url: form.attr('action') || '/customer/ajax-login', // Update with your route
+                    type: 'POST',
+                    data: form.serialize(),
+                    dataType: 'json',
+                    headers: {
+                        'X-CSRF-TOKEN': $('meta[name="csrf-token"]').attr('content')
+                    },
+                    success: function (response) {
+                        if (response.success) {
+                            // Show success message
+                            showNotification('success', response.message);
+
+                            // Redirect after short delay
+                            setTimeout(function () {
+                                window.location.href = response.redirect_to;
+                            }, 1000);
+                        } else {
+                            showNotification('error', response.message || 'Login failed. Please try again.');
+                            submitBtn.prop('disabled', false).html(originalBtnText);
+                        }
+                    },
+                    error: function (xhr) {
+                        submitBtn.prop('disabled', false).html(originalBtnText);
+
+                        if (xhr.status === 422) {
+                            // Validation errors
+                            const errors = xhr.responseJSON.errors;
+
+                            $.each(errors, function (field, messages) {
+                                const input = form.find(`[name="${field}"]`);
+                                const inputWrapper = input.closest('div');
+
+                                input.addClass('is-invalid');
+                                inputWrapper.append(
+                                    `<div class="invalid-feedback d-block text-danger mt-2">${messages[0]}</div>`
+                                );
+                            });
+
+                            showNotification('error', xhr.responseJSON.message || 'Please fix the errors below.');
+                        } else if (xhr.status === 401) {
+                            // Authentication failed
+                            const errorMessage = xhr.responseJSON?.message || 'Invalid credentials.';
+                            showNotification('error', errorMessage);
+
+                            if (xhr.responseJSON?.errors) {
+                                $.each(xhr.responseJSON.errors, function (field, messages) {
+                                    const input = form.find(`[name="${field}"]`);
+                                    const inputWrapper = input.closest('div');
+
+                                    input.addClass('is-invalid');
+                                    inputWrapper.append(
+                                        `<div class="invalid-feedback d-block text-danger mt-2">${messages[0]}</div>`
+                                    );
+                                });
+                            }
+                        } else {
+                            // Server error
+                            showNotification('error', 'An error occurred. Please try again later.');
+                        }
                     }
-                },
-                error: function(xhr) {
-                    if (xhr.status === 422) {
-                        // Validation errors
-                        let errors = xhr.responseJSON.errors;
-                        
-                        $.each(errors, function(field, messages) {
-                            let $input = $('[name="' + field + '"]').closest('.border-n100-1');
-                            $input.addClass('error');
-                            $input.after('<span class="error-message">' + messages[0] + '</span>');
-                        });
+                });
+            });
 
-                        showAlert('Please fix the errors in the form', 'danger');
-                    } else {
-                        // Server error
-                        showAlert('Something went wrong. Please try again later.', 'danger');
-                    }
-                },
-                complete: function() {
-                    // Re-enable submit button and hide loader
-                    $('#submitBtn').prop('disabled', false);
-                    $('#btnText').show();
-                    $('#btnLoader').hide();
+            // Notification function
+            function showNotification(type, message) {
+                // Remove existing notifications
+                $('.alert-notification').remove();
+
+                const alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
+                const icon = type === 'success' ? 'fa-check-circle' : 'fa-exclamation-circle';
+
+                const notification = `
+            <div class="alert ${alertClass} alert-dismissible fade show alert-notification" role="alert" 
+                 style="position: fixed; top: 20px; right: 20px; z-index: 9999; min-width: 300px;">
+                <i class="fas ${icon} me-2"></i>
+                ${message}
+                <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+            </div>
+        `;
+
+                $('body').append(notification);
+
+                // Auto dismiss after 5 seconds
+                setTimeout(function () {
+                    $('.alert-notification').fadeOut(function () {
+                        $(this).remove();
+                    });
+                }, 5000);
+            }
+
+            // Mobile menu drawer backdrop toggle & UX handling (bulletproof vanilla JS)
+            function closeMobileMenu() {
+                const navbar = document.querySelector('.navbar-area');
+                const header = document.querySelector('.header-section');
+                const backdrop = document.querySelector('.mobile-nav-backdrop');
+                if (navbar) navbar.classList.remove('open');
+                if (backdrop) backdrop.classList.remove('active');
+                if (header) header.classList.remove('menu-open');
+                document.body.classList.remove('overflow-hidden');
+            }
+
+            function openMobileMenu() {
+                const navbar = document.querySelector('.navbar-area');
+                const header = document.querySelector('.header-section');
+                let backdrop = document.querySelector('.mobile-nav-backdrop');
+                if (!backdrop) {
+                    backdrop = document.createElement('div');
+                    backdrop.className = 'mobile-nav-backdrop';
+                    document.body.appendChild(backdrop);
+                }
+                if (navbar) navbar.classList.add('open');
+                if (backdrop) backdrop.classList.add('active');
+                if (header) header.classList.add('menu-open');
+                document.body.classList.add('overflow-hidden');
+            }
+
+            function toggleMobileMenu() {
+                const navbar = document.querySelector('.navbar-area');
+                if (navbar && navbar.classList.contains('open')) {
+                    closeMobileMenu();
+                } else {
+                    openMobileMenu();
+                }
+            }
+
+            // Expose globally if needed
+            window.openMobileMenu = openMobileMenu;
+            window.closeMobileMenu = closeMobileMenu;
+            window.toggleMobileMenu = toggleMobileMenu;
+
+            // Ensure backdrop exists in DOM
+            if (!document.querySelector('.mobile-nav-backdrop')) {
+                const bd = document.createElement('div');
+                bd.className = 'mobile-nav-backdrop';
+                document.body.appendChild(bd);
+            }
+
+            // Direct binding to all toggle and close buttons
+            function bindMenuButtons() {
+                document.querySelectorAll('.menu-toggle-btn').forEach(btn => {
+                    btn.onclick = function (e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        toggleMobileMenu();
+                    };
+                });
+                document.querySelectorAll('.menu-close-btn').forEach(btn => {
+                    btn.onclick = function (e) {
+                        e.preventDefault();
+                        e.stopPropagation();
+                        closeMobileMenu();
+                    };
+                });
+            }
+            bindMenuButtons();
+
+            // Delegated click handling (Capture phase to bypass any stopPropagation)
+            document.addEventListener('click', function (e) {
+                const toggleBtn = e.target.closest('.menu-toggle-btn');
+                if (toggleBtn) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    toggleMobileMenu();
+                    return;
+                }
+
+                const closeBtn = e.target.closest('.menu-close-btn');
+                if (closeBtn) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    closeMobileMenu();
+                    return;
+                }
+
+                if (e.target.matches('.mobile-nav-backdrop')) {
+                    e.preventDefault();
+                    e.stopPropagation();
+                    closeMobileMenu();
+                    return;
+                }
+
+                const navbar = document.querySelector('.navbar-area');
+                if (navbar && navbar.classList.contains('open') && !e.target.closest('.navbar-area, .menu-toggle-btn')) {
+                    closeMobileMenu();
+                }
+            }, true);
+
+            document.addEventListener('keydown', function (e) {
+                if (e.key === 'Escape') {
+                    closeMobileMenu();
+                }
+            });
+
+            window.addEventListener('resize', function () {
+                if (window.innerWidth >= 992) {
+                    closeMobileMenu();
                 }
             });
         });
-
-        // Show alert function
-        function showAlert(message, type) {
-            let alertClass = type === 'success' ? 'alert-success' : 'alert-danger';
-            let icon = type === 'success' ? '<i class="ph ph-check-circle"></i>' : '<i class="ph ph-warning-circle"></i>';
-            
-            $('#contactAlert')
-                .removeClass('alert-success alert-danger')
-                .addClass('alert alert-dismissible ' + alertClass)
-                .html(
-                    icon + ' <strong>' + message + '</strong>' +
-                    '<button type="button" class="btn-close" onclick="$(\'#contactAlert\').fadeOut()">×</button>'
-                )
-                .fadeIn();
-
-            // Auto hide success message after 5 seconds
-            if (type === 'success') {
-                setTimeout(function() {
-                    $('#contactAlert').fadeOut();
-                }, 5000);
-            }
-        }
-
-        // Remove error styling on input
-        $('input, textarea').on('input', function() {
-            $(this).closest('.border-n100-1').removeClass('error');
-            $(this).closest('.border-n100-1').next('.error-message').remove();
-        });
-    });
-</script>
-@if(session('success'))
-<script>
-Swal.fire({
-    icon: 'success',
-    title: 'Success',
-    text: '{{ session('success') }}',
-    timer: 2000,
-    showConfirmButton: false
-})
-</script>
-@endif
-
-@if(session('error'))
-<script>
-Swal.fire({
-    icon: 'error',
-    title: 'Error',
-    text: '{{ session('error') }}',
-    timer: 2000,
-    showConfirmButton: false
-})
-</script>
-@endif
-
+    </script>
 </body>
 
 </html>
