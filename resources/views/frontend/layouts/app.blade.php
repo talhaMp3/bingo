@@ -36,12 +36,17 @@
         ];
 
         // Resolved values (overridable from views)
-        $pageTitle = trim($__env->yieldContent('meta_title', $defaultTitle));
-        $pageDescription = trim($__env->yieldContent('meta_description', $defaultDescription));
-        $pageKeywords = trim($__env->yieldContent('meta_keywords', $defaultKeywords));
-        $pageImage = $__env->yieldContent('meta_image', $defaultImage);
-        $pageUrl = trim($__env->yieldContent('meta_url')) ?: trim($__env->yieldContent('canonical_url')) ?: $defaultUrl;
-        $pageAuthor = $__env->yieldContent('meta_author', $siteName);
+        // Inline @section values come back HTML-escaped from yieldContent, and
+        // {{ }} below escapes them again — that double-encoding is what made
+        // Google show "&amp;" literally in page titles. Decode once here so
+        // the output escaping produces correct single-encoded HTML.
+        $decodeMeta = fn ($value) => html_entity_decode(trim($value), ENT_QUOTES, 'UTF-8');
+        $pageTitle = $decodeMeta($__env->yieldContent('meta_title', $defaultTitle));
+        $pageDescription = $decodeMeta($__env->yieldContent('meta_description', $defaultDescription));
+        $pageKeywords = $decodeMeta($__env->yieldContent('meta_keywords', $defaultKeywords));
+        $pageImage = $decodeMeta($__env->yieldContent('meta_image', $defaultImage));
+        $pageUrl = $decodeMeta($__env->yieldContent('meta_url')) ?: $decodeMeta($__env->yieldContent('canonical_url')) ?: $defaultUrl;
+        $pageAuthor = $decodeMeta($__env->yieldContent('meta_author', $siteName));
 
         // Base Store + ItemList schema
         $schema = [
