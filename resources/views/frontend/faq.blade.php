@@ -16,7 +16,7 @@
             ],
             [
                 'question' => 'Do you ship internationally?',
-                'answer' => 'No, for now we don\'t ship internationally through our website. However, you can get in touch with us at bingocycles@gmail.com for bulk purchases.',
+                'answer' => 'No, for now we don\'t ship internationally through our website. However, you can get in touch with us at <a href="mailto:bingocycles@gmail.com" class="text-secondary2 fw-medium">bingocycles@gmail.com</a> for bulk purchases.',
             ],
             [
                 'question' => 'How long will it take to get my package?',
@@ -36,7 +36,7 @@
         'Order and Returns' => [
             [
                 'question' => 'How do I place an order?',
-                'answer' => 'Go to https://www.bingocycles.com, search for the product you are looking for, add it to the cart, proceed to checkout and pay using any of the payment gateways — that\'s all you need to do. Of course, you need to fill in your detailed address with pin code and phone number.',
+                'answer' => 'Go to <a href="https://www.bingocycles.com" class="text-secondary2 fw-medium">www.bingocycles.com</a>, search for the product you are looking for, add it to the cart, proceed to checkout and pay using any of the payment gateways — that\'s all you need to do. Of course, you need to fill in your detailed address with pin code and phone number.',
             ],
             [
                 'question' => 'How can I cancel or change my order?',
@@ -48,7 +48,7 @@
             ],
             [
                 'question' => 'How do I track my order?',
-                'answer' => 'You can easily track your order status at https://www.bingocycles.com/order-tracking. For the actual shipment status, you need to visit the courier site with the tracking number given in the order.',
+                'answer' => 'You can easily track your order status at <a href="https://www.bingocycles.com/order-tracking" class="text-secondary2 fw-medium">www.bingocycles.com/order-tracking</a>. For the actual shipment status, you need to visit the courier site with the tracking number given in the order.',
             ],
             [
                 'question' => 'How can I return a product?',
@@ -65,7 +65,7 @@
             'name' => $faq['question'],
             'acceptedAnswer' => [
                 '@type' => 'Answer',
-                'text' => $faq['answer'],
+                'text' => strip_tags($faq['answer']),
             ],
         ])->values()->all(),
     ];
@@ -110,7 +110,7 @@
                                             </div>
                                             <div class="accordion-content">
                                                 <div class="pt-lg-4 pt-2">
-                                                    <p class="text-n50 text-base">{{ $faq['answer'] }}</p>
+                                                    <p class="text-n50 text-base">{!! $faq['answer'] !!}</p>
                                                 </div>
                                             </div>
                                         </div>
