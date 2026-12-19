@@ -1,6 +1,29 @@
 @extends('frontend.layouts.app')
-@section('title', $blog->meta_title ?? $blog->title)
-@section('meta_description', $blog->meta_description ?? $blog->excerpt)
+@section('meta_title', ($blog->meta_title ?? $blog->title) . ' | Bingo Cycles Blog')
+@section('meta_description', $blog->meta_description ?? \Illuminate\Support\Str::limit(strip_tags($blog->excerpt ?? $blog->content ?? ''), 160))
+@section('meta_url', route('blog.show', $blog->slug))
+@section('meta_image', $blog->banner_image ? asset('storage/blog/' . $blog->banner_image) : asset('assets/images/logo.png'))
+@section('og_type', 'article')
+@section('structured_data')
+    <script type="application/ld+json">
+        {!! json_encode([
+            '@context' => 'https://schema.org',
+            '@type' => 'BlogPosting',
+            'headline' => $blog->title,
+            'description' => $blog->meta_description ?? \Illuminate\Support\Str::limit(strip_tags($blog->excerpt ?? ''), 160),
+            'image' => $blog->banner_image ? asset('storage/blog/' . $blog->banner_image) : asset('assets/images/logo.png'),
+            'datePublished' => $blog->published_at ? \Carbon\Carbon::parse($blog->published_at)->toIso8601String() : null,
+            'dateModified' => $blog->updated_at ? \Carbon\Carbon::parse($blog->updated_at)->toIso8601String() : null,
+            'author' => ['@type' => 'Organization', 'name' => 'Bingo Cycles'],
+            'publisher' => [
+                '@type' => 'Organization',
+                'name' => 'Bingo Cycles',
+                'logo' => ['@type' => 'ImageObject', 'url' => asset('assets/images/logo.png')],
+            ],
+            'mainEntityOfPage' => route('blog.show', $blog->slug),
+        ], JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}
+    </script>
+@endsection
 
 @section('content')
     <!-- main start -->
@@ -10,7 +33,7 @@
         <section class="inner-hero-section px-xl-20 px-lg-10 px-sm-7"
             style="background-image: url({{ asset('assets/images/inner-page-banner.png') }});">
             <div class="container-fluid">
-                <span class="text-animation-word text-h1 text-n100 mb-3">{{ $blog->title }}</span>
+                <h1 class="text-animation-word text-h1 text-n100 mb-3">{{ $blog->title }}</h1>
 
             </div>
         </section>

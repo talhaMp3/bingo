@@ -136,13 +136,13 @@
     <section class="inner-hero-section px-xl-20 px-lg-10 px-sm-7"
         style="background-image: url({{$bannerImage}});">
         <div class="container-fluid">
-            <span class="text-animation-word text-h1 text-n100 mb-3">
+            <h1 class="text-animation-word text-h1 text-n100 mb-3">
                 @if (isset($category))
                     {{ $category->name }}
                 @else
                     Shop
                 @endif
-            </span>
+            </h1>
         </div>
     </section>
     @endif

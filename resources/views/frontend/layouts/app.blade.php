@@ -30,28 +30,9 @@
 
         // Social links
         $socialLinks = [
-            'https://facebook.com/bingocycles',
-            'https://instagram.com/bingocycles',
-        ];
-
-        // Product list for schema (generic)
-        $schemaProducts = [
-            [
-                'name' => 'Bicycles',
-                'description' => 'Premium bicycles for all ages - road bikes, mountain bikes, hybrid bikes, and kids bikes',
-            ],
-            [
-                'name' => 'Dirt Bikes',
-                'description' => 'High-performance dirt bikes built for off-road adventures and thrill-seekers',
-            ],
-            [
-                'name' => 'ATVs & UTVs',
-                'description' => 'Rugged all-terrain vehicles and utility vehicles for extreme adventures',
-            ],
-            [
-                'name' => 'Ride-On Toys',
-                'description' => 'Safe and exciting ride-on toys for kids and teens',
-            ],
+            'https://www.facebook.com/share/1RNofEMz22/',
+            'https://www.instagram.com/bingocycles',
+            'https://youtube.com/@bingocycles',
         ];
 
         // Resolved values (overridable from views)
@@ -59,7 +40,7 @@
         $pageDescription = trim($__env->yieldContent('meta_description', $defaultDescription));
         $pageKeywords = trim($__env->yieldContent('meta_keywords', $defaultKeywords));
         $pageImage = $__env->yieldContent('meta_image', $defaultImage);
-        $pageUrl = $__env->yieldContent('meta_url', $defaultUrl);
+        $pageUrl = trim($__env->yieldContent('meta_url')) ?: trim($__env->yieldContent('canonical_url')) ?: $defaultUrl;
         $pageAuthor = $__env->yieldContent('meta_author', $siteName);
 
         // Base Store + ItemList schema
@@ -68,7 +49,10 @@
             '@graph' => [
                 [
                     '@type' => 'Store',
+                    '@id' => url('/') . '#store',
                     'name' => $siteName,
+                    'logo' => asset('assets/images/logo.png'),
+                    'email' => 'bingocycles@gmail.com',
                     'image' => $pageImage,
                     'description' => $pageDescription,
                     'address' => [
@@ -92,19 +76,23 @@
                         'opens' => '09:00',
                         'closes' => '20:00',
                     ],
-                    'url' => $pageUrl,
+                    'url' => url('/'),
                     'sameAs' => $socialLinks,
                 ],
                 [
-                    '@type' => 'ItemList',
-                    'itemListElement' => collect($schemaProducts)->map(function ($product, $index) {
-                        return [
-                            '@type' => 'Product',
-                            'position' => $index + 1,
-                            'name' => $product['name'],
-                            'description' => $product['description'],
-                        ];
-                    })->values()->all(),
+                    '@type' => 'WebSite',
+                    '@id' => url('/') . '#website',
+                    'name' => $siteName,
+                    'url' => url('/'),
+                    'publisher' => ['@id' => url('/') . '#store'],
+                    'potentialAction' => [
+                        '@type' => 'SearchAction',
+                        'target' => [
+                            '@type' => 'EntryPoint',
+                            'urlTemplate' => url('/shop') . '?search={search_term_string}',
+                        ],
+                        'query-input' => 'required name=search_term_string',
+                    ],
                 ],
             ],
         ];
@@ -134,7 +122,7 @@
     <meta property="og:title" content="{{ $pageTitle }}">
     <meta property="og:description" content="{{ $pageDescription }}">
     <meta property="og:image" content="{{ $pageImage }}">
-    <meta property="og:image:alt" content="{{ $siteName }} Logo">
+    <meta property="og:image:alt" content="@yield('og_image_alt', $siteName . ' Logo')">
     <meta property="og:image:width" content="@yield('og_image_width', '1200')">
     <meta property="og:image:height" content="@yield('og_image_height', '630')">
     <meta property="og:site_name" content="{{ $siteName }}">
@@ -205,7 +193,6 @@
     {{-- Page can inject extra head stuff --}}
     @yield('meta_extra')
     @stack('head')
-    <link rel="shortcut icon" href="{{ asset('assets/images/favicon.png') }}" type="image/x-icon">
     <script defer src="{{ asset('assets/js/main.js') }}"></script>
     <link href="{{ asset('assets/css/style.css') }}" rel="stylesheet">
     <link href="{{ asset('assets/css/responsive-nav-breadcrumb.css') }}?v={{ filemtime(public_path('assets/css/responsive-nav-breadcrumb.css')) }}" rel="stylesheet">

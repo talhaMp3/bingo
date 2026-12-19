@@ -1,4 +1,5 @@
 @extends('frontend.layouts.app')
+@section('meta_robots', 'noindex, nofollow')
 
 @section('content')
 <script src="https://code.jquery.com/jquery-3.7.1.min.js" integrity="sha256-/JqT3SQfawRcv/BIHPThkBvs0OEvtFFmqPF/lYI/Cxo=" crossorigin="anonymous"></script>

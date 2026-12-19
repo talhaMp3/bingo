@@ -72,6 +72,9 @@
         'category' => optional($product->category)->name,
         'offers' => [
             '@type' => 'Offer',
+            'itemCondition' => 'https://schema.org/NewCondition',
+            'priceValidUntil' => now()->addYear()->format('Y-m-d'),
+            'seller' => ['@type' => 'Organization', 'name' => 'Bingo Cycles'],
             'priceCurrency' => 'INR',
             'price' => $finalPrice,
             'availability' => $availability,
@@ -221,7 +224,7 @@
                             @endphp
 
                             <div class="d-flex align-items-center justify-content-between mb-lg-4 mb-md-3 mb-2">
-                                <h3 class="mb-lg-4 mb-2">{{ $displayName }}</h3>
+                                <h1 class="text-h3 mb-lg-4 mb-2">{{ $displayName }}</h1>
                                 <div>
                                     {{-- Wishlist button --}}
                                     @if (isset($selectedVariant->id))

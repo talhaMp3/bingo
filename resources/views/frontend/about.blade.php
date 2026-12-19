@@ -3,8 +3,8 @@
 @section('meta_title', 'About Bingo Cycles | Bicycle & Adventure Vehicle Manufacturer Since 2015 | Bardoli, Gujarat')
 @section('meta_description', "Learn about Bingo Cycles - Bardoli's trusted bicycle, dirt bike, and ATV retailer since 2015. A brand of Memronics specializing in quality adventure vehicles with PAN India shipping and expert support.")
 @section('meta_keywords', 'about bingo cycles, bingo cycles bardoli, memronics, bicycle manufacturer, ATV motorcycles, gear bicycles manufacturer, mountain bike wholesaler, dirt bikes india, kids motorcycles, foldable bicycles, aquib memon, cycling company gujarat')
-@section('meta_url', 'https://bingocycles.com/about-us.php')
-@section('meta_image', 'https://bingocycles.com/assets/images/team-behind-banner-1.png')
+@section('meta_url', 'https://www.bingocycles.com/about')
+@section('meta_image', 'https://www.bingocycles.com/assets/images/team-behind-banner-1.png')
 @section('meta_author', 'Bingo Cycles')
 
 @php
@@ -53,7 +53,7 @@
         [
             "position" => 2,
             "name" => "About Us",
-            "url" => "https://bingocycles.com/about-us.php",
+            "url" => "https://www.bingocycles.com/about",
         ],
     ];
 
@@ -118,8 +118,8 @@
         "national" => "PAN India",
     ];
 
-    $pageUrl = "https://bingocycles.com/about-us.php";
-    $pageImage = "https://bingocycles.com/assets/images/team-behind-banner-1.png";
+    $pageUrl = "https://www.bingocycles.com/about";
+    $pageImage = "https://www.bingocycles.com/assets/images/team-behind-banner-1.png";
 
     $schema = [
         "@context" => "https://schema.org",
@@ -130,7 +130,7 @@
                 "name" => $siteName,
                 "alternateName" => $alternateName,
                 "url" => "https://bingocycles.com",
-                "logo" => "https://bingocycles.com/assets/images/logo.png",
+                "logo" => "https://www.bingocycles.com/assets/images/logo.png",
                 "foundingDate" => $foundingDate,
                 "founder" => [
                     "@type" => "Person",
@@ -246,7 +246,7 @@
         <section class="inner-hero-section px-xl-20 px-lg-10 px-sm-7"
             style="background-image: url({{asset('assets/images/inner-page-banner.png')}});">
             <div class="container-fluid">
-                <span class="text-animation-word text-h1 text-n100 mb-3">About Us</span>
+                <h1 class="text-animation-word text-h1 text-n100 mb-3">About Us</h1>
             </div>
         </section>
         <!-- hero section end -->

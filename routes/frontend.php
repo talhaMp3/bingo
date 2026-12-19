@@ -8,6 +8,7 @@ use App\Http\Controllers\Frontend\BlogController;
 use App\Http\Controllers\Frontend\ContactController;
 use App\Http\Controllers\Frontend\FaqController;
 use App\Http\Controllers\Frontend\ReturnPolicyController;
+use App\Http\Controllers\Frontend\SitemapController;
 use App\Http\Controllers\Frontend\CustomerDashboardController;
 use App\Http\Controllers\Frontend\CustomerGoogleAuthController;
 use App\Http\Controllers\Frontend\HomeController;
@@ -169,6 +170,9 @@ Route::get('faq', [FaqController::class, 'index'])->name('faq');
 
 // Returns & Replacements Policy
 Route::get('return-policy', [ReturnPolicyController::class, 'index'])->name('return-policy');
+
+// XML Sitemap (referenced from robots.txt)
+Route::get('sitemap.xml', [SitemapController::class, 'index'])->name('sitemap');
 
 Route::get('order-tracking', [OrderTrackingCustomerController::class, 'index'])
     ->name('orderTracking.index');

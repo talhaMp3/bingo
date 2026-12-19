@@ -1,9 +1,14 @@
 @extends('frontend.layouts.app')
+@section('meta_title', 'Bingo Cycles Bardoli | Bicycles, Dirt Bikes, ATVs & Kids Ride-On Toys')
+@section('meta_description', 'Shop bicycles, gear cycles, dirt bikes, ATVs and kids ride-on toys at Bingo Cycles, Bardoli, Gujarat. PAN India delivery in 5-11 days, secure Razorpay payments and expert support.')
+@section('meta_keywords', 'bingo cycles, bicycle shop bardoli, buy cycle online india, gear cycle, mountain bike, dirt bike, atv, kids ride on toy, cycle shop gujarat')
+@section('meta_url', 'https://www.bingocycles.com/')
 
 @section('content')
 <!-- newsletter modal -->
 <!-- main start -->
 <main class="pt-lg-6">
+    <h1 class="visually-hidden">Bingo Cycles - Bicycles, Dirt Bikes, ATVs and Kids Ride-On Toys in Bardoli, Gujarat</h1>
 
     <!-- hero section start -->
     <section class="hero-section px-xl-20 px-lg-10 px-sm-7 pt-120">
@@ -300,7 +305,7 @@
                                 <span></span>
                                 <span></span>
                             </div>
-                            <img class="w-100" src="{{ $center->main_image_path }}" alt="feature">
+                            <img class="w-100" src="{{ $center->main_image_path }}" alt="Bingo Cycles store feature">
                         </div>
                     </div>
                     <div class="col-xl-3 col-md-6">
@@ -346,7 +351,7 @@
 
                     <img class="w-100"
                          src="{{ asset('storage/landing/'.$landingPage->banner_image) }}"
-                         alt="banner">
+                         alt="Bingo Cycles bicycles and adventure vehicles">
                 </div>
             </div>
 
@@ -453,10 +458,10 @@
                         <a href="{{ route('shop.category',['categorySlug' => $item->slug]) }}"
                             class="d-block category-card shake-animation">
                             <div class="shake-thumb">
-                                <img class="w-100" src="{{ asset('storage/categories/'.$item->image) }}" alt="category">
+                                <img class="w-100" src="{{ asset('storage/categories/'.$item->image) }}" alt="{{ $item->name }} at Bingo Cycles">
                             </div>
                             <div class="shake-thumb">
-                                <img class="w-100" src="{{ asset('storage/categories/'.$item->image) }}" alt="category">
+                                <img class="w-100" src="{{ asset('storage/categories/'.$item->image) }}" alt="{{ $item->name }} at Bingo Cycles">
                             </div>
                             <div class="position-absolute bottom-0 left-0 z-3 mb-lg-8 mb-6 ms-lg-8 ms-6">
                                 <span class="outline-btn bg-n0 radius-pill box-style box-secondary2">{{$item->name}}</span>
@@ -683,7 +688,7 @@
             <div class="swiper-wrapper align-items-center z-1">
                 <div class="swiper-slide w-fit z-1">
                     <div class="gallery-item position-relative">
-                        <img src="assets/images/gallery-1.png" alt="gallery logo">
+                        <img src="assets/images/gallery-1.png" alt="Bingo Cycles customer gallery">
                         <div class="overlay position-absolute top-0 start-0 w-100 h-100 d-center">
                             <a href="#" class="icon-52px bg-n0 text-secondary2 text-xl hover-bg-primary2 hover-text-n0">
                                 <i class="ph ph-instagram-logo"></i>
@@ -693,7 +698,7 @@
                 </div>
                 <div class="swiper-slide w-fit z-1">
                     <div class="gallery-item position-relative">
-                        <img src="assets/images/gallery-2.png" alt="gallery logo">
+                        <img src="assets/images/gallery-2.png" alt="Bingo Cycles customer gallery">
                         <div class="overlay position-absolute top-0 start-0 w-100 h-100 d-center">
                             <a href="#" class="icon-52px bg-n0 text-secondary2 text-xl hover-bg-primary2 hover-text-n0">
                                 <i class="ph ph-instagram-logo"></i>
@@ -703,7 +708,7 @@
                 </div>
                 <div class="swiper-slide w-fit z-1">
                     <div class="gallery-item position-relative">
-                        <img src="assets/images/gallery-3.png" alt="gallery logo">
+                        <img src="assets/images/gallery-3.png" alt="Bingo Cycles customer gallery">
                         <div class="overlay position-absolute top-0 start-0 w-100 h-100 d-center">
                             <a href="#" class="icon-52px bg-n0 text-secondary2 text-xl hover-bg-primary2 hover-text-n0">
                                 <i class="ph ph-instagram-logo"></i>
@@ -713,7 +718,7 @@
                 </div>
                 <div class="swiper-slide w-fit z-1">
                     <div class="gallery-item position-relative">
-                        <img src="assets/images/gallery-4.png" alt="gallery logo">
+                        <img src="assets/images/gallery-4.png" alt="Bingo Cycles customer gallery">
                         <div class="overlay position-absolute top-0 start-0 w-100 h-100 d-center">
                             <a href="#" class="icon-52px bg-n0 text-secondary2 text-xl hover-bg-primary2 hover-text-n0">
                                 <i class="ph ph-instagram-logo"></i>
@@ -723,7 +728,7 @@
                 </div>
                 <div class="swiper-slide w-fit z-1">
                     <div class="gallery-item position-relative">
-                        <img src="assets/images/gallery-5.png" alt="gallery logo">
+                        <img src="assets/images/gallery-5.png" alt="Bingo Cycles customer gallery">
                         <div class="overlay position-absolute top-0 start-0 w-100 h-100 d-center">
                             <a href="#" class="icon-52px bg-n0 text-secondary2 text-xl hover-bg-primary2 hover-text-n0">
                                 <i class="ph ph-instagram-logo"></i>
@@ -733,7 +738,7 @@
                 </div>
                 <div class="swiper-slide w-fit z-1">
                     <div class="gallery-item position-relative">
-                        <img src="assets/images/gallery-6.png" alt="gallery logo">
+                        <img src="assets/images/gallery-6.png" alt="Bingo Cycles customer gallery">
                         <div class="overlay position-absolute top-0 start-0 w-100 h-100 d-center">
                             <a href="#" class="icon-52px bg-n0 text-secondary2 text-xl hover-bg-primary2 hover-text-n0">
                                 <i class="ph ph-instagram-logo"></i>
@@ -743,7 +748,7 @@
                 </div>
                 <div class="swiper-slide w-fit z-1">
                     <div class="gallery-item position-relative">
-                        <img src="assets/images/gallery-7.png" alt="gallery logo">
+                        <img src="assets/images/gallery-7.png" alt="Bingo Cycles customer gallery">
                         <div class="overlay position-absolute top-0 start-0 w-100 h-100 d-center">
                             <a href="#" class="icon-52px bg-n0 text-secondary2 text-xl hover-bg-primary2 hover-text-n0">
                                 <i class="ph ph-instagram-logo"></i>
@@ -753,7 +758,7 @@
                 </div>
                 <div class="swiper-slide w-fit z-1">
                     <div class="gallery-item position-relative">
-                        <img src="assets/images/gallery-8.png" alt="gallery logo">
+                        <img src="assets/images/gallery-8.png" alt="Bingo Cycles customer gallery">
                         <div class="overlay position-absolute top-0 start-0 w-100 h-100 d-center">
                             <a href="#" class="icon-52px bg-n0 text-secondary2 text-xl hover-bg-primary2 hover-text-n0">
                                 <i class="ph ph-instagram-logo"></i>
@@ -763,7 +768,7 @@
                 </div>
                 <div class="swiper-slide w-fit z-1">
                     <div class="gallery-item position-relative">
-                        <img src="assets/images/gallery-9.png" alt="gallery logo">
+                        <img src="assets/images/gallery-9.png" alt="Bingo Cycles customer gallery">
                         <div class="overlay position-absolute top-0 start-0 w-100 h-100 d-center">
                             <a href="#" class="icon-52px bg-n0 text-secondary2 text-xl hover-bg-primary2 hover-text-n0">
                                 <i class="ph ph-instagram-logo"></i>

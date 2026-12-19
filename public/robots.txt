@@ -1,63 +1,25 @@
 User-agent: *
-# Core admin & auth protection
-Disallow: /admin
-Disallow: /administrator
-Disallow: /dashboard
-Disallow: /login
-Disallow: /logout
-Disallow: /register
-Disallow: /password
-Disallow: /password/*
-Disallow: /auth
-Disallow: /auth/*
-Disallow: /user
-Disallow: /user/*
-Disallow: /profile
-Disallow: /profile/*
-Disallow: /account
-Disallow: /account/*
-Disallow: /settings
-Disallow: /settings/*
 
-# Laravel internal / sensitive paths
-Disallow: /vendor
-Disallow: /storage
-Disallow: /storage/*
-Disallow: /bootstrap
-Disallow: /config
-Disallow: /routes
-Disallow: /resources
-Disallow: /app
+# Admin & account areas (not for indexing)
+Disallow: /admin
+Disallow: /account
+Disallow: /login
+Disallow: /register
+Disallow: /logout
+
+# Transactional pages
+Disallow: /cart
+Disallow: /checkout
+Disallow: /wishlist
+Disallow: /order/
+
+# Internal / sensitive paths
+Disallow: /api/
 Disallow: /.env
 Disallow: /.git
-Disallow: /.git/*
-Disallow: /.htaccess
 
-# Query strings (avoid duplicate indexing)
-Disallow: /*?*
-Disallow: /*&*
+# Search result pages (avoid thin/duplicate indexing)
+Disallow: /shop?search=
+Disallow: /blog/search
 
-# API endpoints (if not public)
-Disallow: /api
-Disallow: /api/*
-
-# Temporary / debug / staging
-Disallow: /debug
-Disallow: /debug/*
-Disallow: /test
-Disallow: /test/*
-Disallow: /staging
-Disallow: /staging/*
-
-# Allow public assets
-Allow: /css
-Allow: /css/*
-Allow: /js
-Allow: /js/*
-Allow: /images
-Allow: /images/*
-Allow: /assets
-Allow: /assets/*
-
-# Sitemap
-Sitemap: https://bingocycles.com/sitemap.xml
+Sitemap: https://www.bingocycles.com/sitemap.xml

@@ -1,4 +1,5 @@
 @extends('frontend.layouts.app')
+@section('meta_robots', 'noindex, nofollow')
 
 @section('content')
 <main class="pt-12">

@@ -1,4 +1,7 @@
 @extends('frontend.layouts.app')
+@section('meta_title', 'Track Your Order | Bingo Cycles Order Tracking')
+@section('meta_description', 'Track your Bingo Cycles order status online. Enter your order ID to see shipment updates for bicycles, dirt bikes and accessories delivered across India.')
+@section('meta_url', 'https://www.bingocycles.com/order-tracking')
 @section('content')
     <style>
         .tracking-search-wrapper {

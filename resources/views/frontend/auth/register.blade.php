@@ -1,4 +1,5 @@
 @extends('frontend.layouts.app')
+@section('meta_robots', 'noindex, nofollow')
 {{-- SEO META --}}
 @section('meta_title', 'Register | Create Your Bingo Cycles Account')
 @section('meta_description', 'Create your customer account at Bingo Cycles to manage orders, wishlist, shipping details, and get updates on bicycles, dirt bikes, ATVs, and more.')

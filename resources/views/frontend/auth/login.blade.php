@@ -1,4 +1,5 @@
 @extends('frontend.layouts.app')
+@section('meta_robots', 'noindex, nofollow')
 {{-- SEO META --}}
 @section('meta_title', 'Login | Bingo Cycles Customer Account')
 @section('meta_description', 'Secure customer login for Bingo Cycles. Access your orders, wishlist, and account details for bicycles, dirt bikes, ATVs, and more.')

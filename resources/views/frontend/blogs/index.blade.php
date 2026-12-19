@@ -1,11 +1,15 @@
 @extends('frontend.layouts.app')
+@section('meta_title', 'Cycling Blog & News | Tips, Guides and Updates | Bingo Cycles')
+@section('meta_description', 'Read the Bingo Cycles blog for cycling tips, buying guides, maintenance advice and news on bicycles, dirt bikes, ATVs and kids ride-on toys.')
+@section('meta_keywords', 'cycling blog india, bicycle buying guide, cycle maintenance tips, dirt bike news, bingo cycles blog')
+@section('meta_url', 'https://www.bingocycles.com/blog')
 @section('content')
     <main class="pt-12">
         <!-- hero section start -->
         <section class="inner-hero-section px-xl-20 px-lg-10 px-sm-7"
             style="background-image: url({{ asset('assets/images/inner-page-banner.png') }});">
             <div class="container-fluid">
-                <span class="text-animation-word text-h1 text-n100 mb-3">Our News & Blogs</span>
+                <h1 class="text-animation-word text-h1 text-n100 mb-3">Our News & Blogs</h1>
             </div>
         </section>
         <!-- hero section end -->

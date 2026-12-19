@@ -3,8 +3,8 @@
 @section('meta_title', 'Contact Bingo Cycles Bardoli | Get in Touch | Bicycle & Adventure Vehicle Store Gujarat')
 @section('meta_description', "Contact Bingo Cycles in Bardoli for expert advice on bicycles, dirt bikes, ATVs, and ride-on toys. Visit our showroom at M.G Road or call +91 88662 86842. Fast response and expert support.")
 @section('meta_keywords', 'contact bingo cycles, bingo cycles bardoli address, bicycle shop contact, dirt bike store gujarat, cycling store phone number, bike shop near me, bingo cycles location, memronics contact, bardoli bike shop')
-@section('meta_url', 'https://bingocycles.com/contact-us.php')
-@section('meta_image', 'https://bingocycles.com/assets/images/logo.png')
+@section('meta_url', 'https://www.bingocycles.com/contact')
+@section('meta_image', 'https://www.bingocycles.com/assets/images/logo.png')
 @section('meta_author', 'Bingo Cycles')
 
 @php
@@ -70,12 +70,12 @@
         [
             "position" => 2,
             "name" => "Contact Us",
-            "url" => "https://bingocycles.com/contact-us.php",
+            "url" => "https://www.bingocycles.com/contact",
         ],
     ];
 
-    $pageUrl = "https://bingocycles.com/contact-us.php";
-    $pageImage = "https://bingocycles.com/assets/images/logo.png";
+    $pageUrl = "https://www.bingocycles.com/contact";
+    $pageImage = "https://www.bingocycles.com/assets/images/logo.png";
 
     // Combined Schema for Contact Us Page
     $schema = [
@@ -170,7 +170,7 @@
                 "name" => $siteName,
                 "alternateName" => $alternateName,
                 "url" => "https://bingocycles.com",
-                "logo" => "https://bingocycles.com/assets/images/logo.png",
+                "logo" => "https://www.bingocycles.com/assets/images/logo.png",
                 "contactPoint" => [
                     "@type" => "ContactPoint",
                     "telephone" => $storePhone,
@@ -231,7 +231,7 @@
         <section class="inner-hero-section px-xl-20 px-lg-10 px-sm-7"
             style="background-image: url({{asset('assets/images/inner-page-banner.png')}});">
             <div class="container-fluid">
-                <span class="text-animation-word text-h1 text-n100 mb-3">Contact Us</span>
+                <h1 class="text-animation-word text-h1 text-n100 mb-3">Contact Us</h1>
             </div>
         </section>
         <!-- hero section end -->
