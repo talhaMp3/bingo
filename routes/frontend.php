@@ -6,6 +6,8 @@ use App\Http\Controllers\CustomerAuthController;
 use App\Http\Controllers\Frontend\AboutPageController;
 use App\Http\Controllers\Frontend\BlogController;
 use App\Http\Controllers\Frontend\ContactController;
+use App\Http\Controllers\Frontend\FaqController;
+use App\Http\Controllers\Frontend\ReturnPolicyController;
 use App\Http\Controllers\Frontend\CustomerDashboardController;
 use App\Http\Controllers\Frontend\CustomerGoogleAuthController;
 use App\Http\Controllers\Frontend\HomeController;
@@ -161,6 +163,12 @@ Route::get('shop/category/{categorySlug?}', [ShopController::class, 'category'])
 Route::get('about', [AboutPageController::class, 'index'])->name('about');
 Route::get('contact', [ContactController::class, 'index'])->name('contact');
 Route::post('contact/store', [ContactController::class, 'store'])->name('contact.store');
+
+// Frequently Asked Questions
+Route::get('faq', [FaqController::class, 'index'])->name('faq');
+
+// Returns & Replacements Policy
+Route::get('return-policy', [ReturnPolicyController::class, 'index'])->name('return-policy');
 
 Route::get('order-tracking', [OrderTrackingCustomerController::class, 'index'])
     ->name('orderTracking.index');

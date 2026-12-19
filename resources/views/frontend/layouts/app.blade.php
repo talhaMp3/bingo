@@ -661,6 +661,11 @@
                                         class="slide-vertical {{ request()->routeIs('blog.*') ? 'active' : '' }}"
                                         data-splitting>Blogs</a>
                                 </li>
+                                <li class="menu-link">
+                                    <a href="{{route('faq')}}"
+                                        class="slide-vertical {{ request()->routeIs('faq') ? 'active' : '' }}"
+                                        data-splitting>FAQs</a>
+                                </li>
                             </ul>
                         </nav>
                         <!-- search bar area -->
@@ -863,6 +868,12 @@
                                     </li>
                                     <li><a href="{{route('blog.index')}}"
                                             class="text-n0 text-base fw-normal hover-text-secondary2">Blogs</a></li>
+                                    <li><a href="{{route('faq')}}"
+                                            class="text-n0 text-base fw-normal hover-text-secondary2">FAQs</a></li>
+                                    <li><a href="{{route('contact')}}"
+                                            class="text-n0 text-base fw-normal hover-text-secondary2">Contact</a></li>
+                                    <li><a href="{{route('return-policy')}}"
+                                            class="text-n0 text-base fw-normal hover-text-secondary2">Return Policy</a></li>
                                 </ul>
                             </div>
                             <div class="col-lg-3 col-auto">
