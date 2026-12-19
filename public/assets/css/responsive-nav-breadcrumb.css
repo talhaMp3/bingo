@@ -451,3 +451,62 @@ body.overflow-hidden .wh-btn,
   pointer-events: none !important;
   transition: opacity 0.2s ease !important;
 }
+
+/* =============================================================================
+   5. BREADCRUMB BANNER: NO WHITE OVERLAY, TITLE BELOW THE IMAGE
+   The banner image (1920x500) is shown clean at the top with no white
+   overlay/gradient, and the breadcrumb title sits after (below) the image
+   on the plain page background instead of on top of it.
+   ============================================================================= */
+
+.inner-hero-section::before {
+  display: none !important;
+  content: none !important;
+  background: none !important;
+}
+
+.inner-hero-section {
+  display: block !important;
+  min-height: 0 !important;
+  background-color: #ffffff !important;
+  background-repeat: no-repeat !important;
+  background-position: center top !important;
+  background-size: min(100%, 1920px) auto !important;
+  /* Reserve exactly the banner image height (1920x500 aspect) above the
+     title, so the title starts right after the image ends. */
+  padding-top: min(calc(100vw * 500 / 1920), 500px) !important;
+  padding-bottom: 0 !important;
+}
+
+/* Clear the fixed desktop header so the full banner image is visible
+   (main.pt-12 already provides 48px; desktop header is ~154px). */
+@media (min-width: 992px) {
+  .inner-hero-section {
+    margin-top: calc(var(--header-height-desktop, 154px) - 48px) !important;
+  }
+}
+
+/* Title block below the image */
+.inner-hero-section .container-fluid,
+.inner-hero-section .container {
+  display: block !important;
+  min-height: 0 !important;
+  padding-top: 32px !important;
+  padding-bottom: 8px !important;
+}
+
+.inner-hero-section .text-h1,
+.inner-hero-section .text-h2,
+.inner-hero-section h1,
+.inner-hero-section h2 {
+  text-shadow: none !important;
+  max-width: none !important;
+}
+
+@media (max-width: 767.98px) {
+  .inner-hero-section .container-fluid,
+  .inner-hero-section .container {
+    padding-top: 20px !important;
+    padding-bottom: 4px !important;
+  }
+}
